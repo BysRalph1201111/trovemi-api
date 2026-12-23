@@ -23,7 +23,7 @@ parseWorks(read("obras.json", {}), (w) => {
 });
 // base completa: obras que não cabem no arquivo das recomendações, e os textos de todas
 const texts = new Map(), added = new Map();
-const shows = new Set(); // novela que já veio do catálogo de séries não entra duas vezes
+const books = new Map(), shows = new Set(); // novela que já veio do catálogo de séries não entra duas vezes
 for (const bucket of ["game", "movie", "tv", "anime", "animetv", "book", "music", "song", "soap", "manga", "novel"]) {
   const file = new URL(`./base/${bucket}.json`, import.meta.url);
   if (!existsSync(file)) continue;
@@ -33,10 +33,16 @@ for (const bucket of ["game", "movie", "tv", "anime", "animetv", "book", "music"
     const same = [b.t, b.pt].filter(Boolean).map((t) => `${norm(t)}|${b.y}`);
     if (bucket === "tv") same.forEach((x) => shows.add(x));
     // o mesmo livro pode vir da Open Library, com outro título ou ano: basta um nome igual
-    if (bucket === "book") for (const t of [b.t, b.pt, ...(b.o || [])]) if (t) shows.add("livro|" + norm(t));
-    if (bucket === "novel" && [b.t, b.pt, ...(b.o || [])].some((t) => t && shows.has("livro|" + norm(t)))) return;
+    // e o mesmo autor; o que fica herda o nome em português e os outros nomes
+    const tags = bucket === "book" || bucket === "novel" ? [b.t, b.pt, ...(b.o || [])].filter(Boolean).map((t) => `${norm(t)}|${norm(b.by || "").split(" ").at(-1)}`) : [];
+    if (bucket === "novel") {
+      if (/^(série|livro) /i.test(b.pt)) b.pt = "";
+      const twin = tags.map((x) => all.get(books.get(x))).find(Boolean);
+      if (twin) { twin.pt ||= norm(b.pt) !== norm(twin.en || "") ? b.pt : ""; twin.alias = [...new Set([...(twin.alias || []), b.t, b.pt, ...(b.o || [])])].filter((t) => t && norm(t) !== norm(twin.en || "")).slice(0, 14); return; }
+    }
     if (bucket === "soap" && same.some((x) => shows.has(x))) return;
     const w = fromBase(bucket, id, b, Math.round(30 * (1 - i / list.length))), k = key(w);
+    if (bucket === "book") for (const x of tags) if (!books.has(x)) books.set(x, k);
     if (!all.has(k)) all.set(k, { ...w, pt: b.pt || "" });
     else Object.assign(all.get(k), b.pt && !all.get(k).pt && { pt: b.pt }, b.o && { alias: b.o });
     if (b.d?.pt || b.d?.en) texts.set(k, b.d);
@@ -95,7 +101,7 @@ const pub = (w) => {
 };
 const live = [...all.values()].filter((w) => !w.hide && NAMES[w.type]).sort((a, b) => (b.fame || 0) - (a.fame || 0));
 // recomeça as pastas que este programa mesmo gera, para não sobrar arquivo de obra que saiu
-for (const d of ["v1/search/", "v1/text/"]) { rmSync(at(d), { recursive: true, force: true }); mkdirSync(at(d), { recursive: true }); }
+for (const d of ["v1/search/", "v1/text/"]) { rmSync(at(d), { recursive: true, force: true, maxRetries: 8, retryDelay: 250 }); mkdirSync(at(d), { recursive: true }); }
 for (const f of readdirSync(at("v1/"))) if (/^[a-z]+-\d+\.json$/.test(f)) rmSync(at("v1/" + f));
 const PAGE = 1000;
 for (const type of Object.keys(NAMES)) {

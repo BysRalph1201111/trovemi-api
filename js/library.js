@@ -160,7 +160,7 @@ export async function findOurs(type, q, all) {
   if (n.length < 2) return [];
   const [more] = await Promise.all([inBox(n), loadWorks()]);
   // as obras que já vieram com o site ganham aqui os outros nomes
-  for (const m of more) { const w = byId.get(idOf(m)); if (w) { w.alt ||= m.alt; w.alias = m.alias; } }
+  for (const m of more) { const w = byId.get(idOf(m)); if (!w) continue; if (lang === "pt" && m.alt && !w.alt && !w.raw) w.title = m.alt; w.alt ||= m.alt; w.alias = m.alias; }
   const seen = new Set(works.map(idOf)), rest = [...more, ...news.map((x) => ({ fame: 45, by: "", ...x }))].filter((w) => !seen.has(idOf(w)) && seen.add(idOf(w))).map(dress);
   const words = n.split(" ");
   const score = (w) => {
