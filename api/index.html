@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trovemi API</title>
+<meta name="description" content="Open catalogue of games, movies, series, anime, books and music used by Trovemi.">
+<link rel="icon" href="../icons/logo.svg">
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; background: #0d0c12; color: #eef0f4; font: 16px/1.6 system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
+a { color: #ffae70; }
+h1 { font-size: 40px; line-height: 1.1; margin: 20px 0 12px; }
+h2 { margin: 44px 0 10px; font-size: 22px; }
+p, li { max-width: 65ch; }
+pre { background: #1a1923; border: 1px solid #2d2b3a; border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 14px; }
+code { font-family: ui-monospace, Consolas, monospace; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid #2d2b3a; vertical-align: top; }
+.scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+<a href="../"><img src="../icons/logo.svg" alt="Trovemi" width="44" height="44"></a>
+<h1>Trovemi API</h1>
+<p>The catalogue behind Trovemi: games, movies, series, anime, books and music in one format. Plain JSON files, no key, open to any website. Our team edits it by hand, and new releases join it as they come out.</p>
+<h2>Files</h2>
+<div class="scroll"><table>
+<tr><th>Address</th><th>What it has</th></tr>
+<tr><td><a href="v1/index.json"><code>/api/v1/index.json</code></a></td><td>List of collections, how many works each has and when they were updated</td></tr>
+<tr><td><a href="v1/game.json"><code>/api/v1/game.json</code></a></td><td>Games</td></tr>
+<tr><td><a href="v1/movie.json"><code>/api/v1/movie.json</code></a></td><td>Movies and series</td></tr>
+<tr><td><a href="v1/anime.json"><code>/api/v1/anime.json</code></a></td><td>Anime, series and movies</td></tr>
+<tr><td><a href="v1/book.json"><code>/api/v1/book.json</code></a></td><td>Books</td></tr>
+<tr><td><a href="v1/music.json"><code>/api/v1/music.json</code></a></td><td>Albums</td></tr>
+<tr><td><code>/api/v1/game-2.json</code></td><td>Next 1,000 games. Every collection has <code>pages</code>, and <code>next</code> gives the address of the following page</td></tr>
+<tr><td><a href="v1/new.json"><code>/api/v1/new.json</code></a></td><td>The 200 works that came out or joined most recently</td></tr>
+<tr><td><a href="v1/search/ze.json"><code>/api/v1/search/ze.json</code></a></td><td>Search: all works with a word that starts with these two letters</td></tr>
+<tr><td><a href="lancamentos.json"><code>/api/lancamentos.json</code></a></td><td>Recent and upcoming releases</td></tr>
+</table></div>
+<h2>Example</h2>
+<pre><code>const r = await fetch("https://trovemi.web.app/api/v1/game.json");
+const { items } = await r.json();
+items.filter((x) =&gt; x.genres?.includes("soulslike"));</code></pre>
+<h2>Search</h2>
+<p>Take the longest word typed, without accents and in lower case, and open the file with its first two letters. Then filter by the full text on your side. When the answer has <code>split: true</code>, that beginning is very common: you get the 150 best known works, and the complete list is in the file with three letters.</p>
+<pre><code>const find = async (q) =&gt; {
+  const w = q.toLowerCase().split(" ").sort((a, b) =&gt; b.length - a.length)[0];
+  const get = (p) =&gt; fetch(`https://trovemi.web.app/api/v1/search/${p}.json`).then((r) =&gt; r.json());
+  let d = await get(w.slice(0, 2));
+  if (d.split &amp;&amp; w.length &gt; 2) d = await get(w.slice(0, 3));
+  return d.works.filter((x) =&gt; x[2].toLowerCase().includes(q.toLowerCase()));
+};</code></pre>
+<p>To stay small, each work here is a list, in this order: type, kind (in Portuguese), title, Portuguese title, year, cover, source, source code, genres, maker, popularity, link. In covers, <code>~</code> stands for <code>https://upload.wikimedia.org/wikipedia/</code>, <code>^</code> for <code>https://static.tvmaze.com/uploads/images/medium_portrait/</code>, and a number is a cover from Open Library.</p>
+<h2>Fields</h2>
+<div class="scroll"><table>
+<tr><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>id</code></td><td>Never changes: type, source and source code</td></tr>
+<tr><td><code>type</code>, <code>kind</code></td><td>Category, and what it is inside it (movie, series, album…)</td></tr>
+<tr><td><code>title</code>, <code>titlePt</code></td><td>International title, and the Portuguese one when it is different</td></tr>
+<tr><td><code>year</code>, <code>releaseDate</code>, <code>by</code></td><td>Release, and who made it</td></tr>
+<tr><td><code>genres</code>, <code>popularity</code></td><td>Genre keys, and how well known it is, from 0 to 99</td></tr>
+<tr><td><code>cover</code>, <code>description</code></td><td>Cover address, and text in <code>pt</code> and <code>en</code> when there is one</td></tr>
+<tr><td><code>addedAt</code></td><td>Day it joined our catalogue</td></tr>
+<tr><td><code>reviewed</code></td><td><code>true</code> when the Trovemi team checked or changed it</td></tr>
+<tr><td><code>source</code>, <code>link</code></td><td>Where the data came from</td></tr>
+</table></div>
+<p>Fields without a value are left out.</p>
+<h2 id="license">License and credit</h2>
+<p>Facts come from Wikidata (CC0), Wikipedia (CC BY-SA), TVMaze (CC BY-SA) and Open Library. If you show texts from them, credit the source and keep the same license. Each work has the link to use.</p>
+<p>Covers belong to their owners and are here only as an address to identify each work.</p>
+<p>Questions: <a href="mailto:trovemicontato@gmail.com">trovemicontato@gmail.com</a></p>
+</main>
+</body>
+</html>

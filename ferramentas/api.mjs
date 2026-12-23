@@ -1,0 +1,119 @@
+// Gera a API pública do Trovemi em api/v1/: a base (api/obras.json), os lançamentos e as edições
+// feitas pelo perfil oficial no Catálogo, mais a base completa (ferramentas/base/). Rode antes de publicar: node ferramentas/api.mjs
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from "node:fs";
+import { parseWorks, fromEdit, kindOf, artId, fromBase, prefixes, shardOf, packWork } from "../js/library.js";
+const at = (f) => new URL("../api/" + f, import.meta.url);
+const read = (f, d) => (existsSync(at(f)) ? JSON.parse(readFileSync(at(f), "utf8")) : d);
+const SITE = "https://trovemi.web.app/", DB = (process.env.TROVEMI_DB || "https://firestore.googleapis.com") + "/v1/projects/librio-listas/databases/(default)/documents/";
+// o Firestore devolve cada valor embrulhado no tipo dele
+const val = (v) => ("mapValue" in v ? obj(v.mapValue.fields) : "arrayValue" in v ? (v.arrayValue.values || []).map(val) : "integerValue" in v ? +v.integerValue : Object.values(v)[0]);
+const obj = (f = {}) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, val(v)]));
+async function get(path) {
+  const r = await fetch(DB + path, { signal: AbortSignal.timeout(20000) });
+  if (r.status === 404) return {};
+  if (!r.ok) throw new Error(`HTTP ${r.status} em ${path}`);
+  return r.json();
+}
+const edits = Object.fromEntries(((await get("catalog")).documents || []).map((d) => [d.name.split("/").pop(), obj(d.fields).w || {}]));
+
+const all = new Map(), key = (w) => `${w.source}|${w.sourceId}`;
+parseWorks(read("obras.json", {}), (w) => {
+  // em português o título vem separado: parseWorks já entrega na língua do computador
+  all.set(key(w), { ...w, pt: w.title !== w.en ? w.title : "" });
+});
+// base completa: obras que não cabem no arquivo das recomendações, e os textos de todas
+const texts = new Map(), added = new Map();
+for (const bucket of ["game", "movie", "tv", "anime", "animetv", "book", "music"]) {
+  const file = new URL(`./base/${bucket}.json`, import.meta.url);
+  if (!existsSync(file)) continue;
+  const list = Object.entries(JSON.parse(readFileSync(file, "utf8"))).filter(([, w]) => w.t && w.c).sort((a, b) => (b[1].n || 0) - (a[1].n || 0));
+  list.forEach(([id, b], i) => {
+    const w = fromBase(bucket, id, b, Math.round(30 * (1 - i / list.length))), k = key(w);
+    if (!all.has(k)) all.set(k, { ...w, pt: b.pt || "" });
+    else if (b.pt && !all.get(k).pt) all.get(k).pt = b.pt;
+    if (b.d?.pt || b.d?.en) texts.set(k, b.d);
+    if (b.add) added.set(k, b.add);
+  });
+}
+for (const [k, w] of all) { const d = texts.get(k); if (d) Object.assign(w, d.pt && { desc: d.pt }, d.en && { descEn: d.en }); }
+for (const r of read("lancamentos.json", { items: [] }).items) {
+  const w = all.get(key(r)), text = r.desc ? { [r.lang === "pt" ? "desc" : "descEn"]: r.desc } : {};
+  if (w) Object.assign(w, text, { date: r.airing ? "" : r.date });
+  else all.set(key(r), { ...r, en: r.en || (r.lang === "pt" ? "" : r.title), pt: r.lang === "pt" ? r.title : "", genres: [], fame: 30, by: "", ...text, date: r.airing ? "" : r.date });
+}
+// capas enviadas pelo Painel viram arquivo
+mkdirSync(at("capas/"), { recursive: true });
+mkdirSync(at("v1/"), { recursive: true });
+const before = read("capas/index.json", {}), arts = {};
+for (const [type, m] of Object.entries(edits))
+  for (const [id, e] of Object.entries(m)) {
+    if (e.art) {
+      const a = artId(type, id);
+      if (before[a]?.v === e.art && existsSync(at("capas/" + before[a].f))) arts[a] = before[a];
+      else {
+        const d = obj((await get("art/" + a)).fields), t = String(d.data || "").match(/^data:image\/(jpeg|png|webp);base64,(.+)$/);
+        if (!t || d.v !== e.art) { console.log("sem a capa enviada:", id); }
+        else {
+          arts[a] = { v: e.art, f: `${a}-${e.art}.${t[1] === "jpeg" ? "jpg" : t[1]}` };
+          writeFileSync(at("capas/" + arts[a].f), Buffer.from(t[2], "base64"));
+        }
+      }
+      if (arts[a]) e.cover = (process.env.TROVEMI_API || SITE + "api/") + "capas/" + arts[a].f;
+    }
+    if (!all.has(id)) { if (!e.add) continue; all.set(id, { ...fromEdit(type, id, e), added: true }); }
+    const w = all.get(id);
+    for (const [from, to] of [["title", "pt"], ["en", "en"], ["year", "year"], ["by", "by"], ["kind", "kind"], ["genres", "genres"], ["cover", "cover"], ["desc", "desc"], ["descEn", "descEn"], ["hide", "hide"]]) if (e[from]) w[to] = e[from];
+    w.checked = true;
+  }
+writeFileSync(at("capas/index.json"), JSON.stringify(arts));
+for (const [a, o] of Object.entries(before)) if (arts[a]?.f !== o.f && existsSync(at("capas/" + o.f))) rmSync(at("capas/" + o.f)); // versões antigas que este programa mesmo gerou
+
+const NAMES = { game: "Games", movie: "Movies and TV", anime: "Anime", book: "Books", music: "Music" };
+const KIND = { Jogo: "game", Filme: "movie", "Filme de anime": "movie", Série: "series", Álbum: "album", EP: "ep", Música: "song", "": "book" };
+const updatedAt = new Date().toISOString(), index = { name: "Trovemi API", version: 1, updatedAt, docs: SITE + "api/", collections: {} };
+const pub = (w) => {
+  const pt = w.pt || "", en = w.en || "";
+  return {
+    id: `${w.type}:${w.source}:${w.sourceId}`, type: w.type, kind: KIND[w.kind || kindOf(w)] || w.type,
+    title: en || pt || w.title, titlePt: pt && pt !== (en || pt) ? pt : undefined, year: +w.year || undefined, releaseDate: w.date || undefined, by: w.by || undefined,
+    genres: w.genres?.length ? w.genres : undefined, cover: w.cover || undefined,
+    description: w.desc || w.descEn ? { pt: w.desc || undefined, en: w.descEn || undefined } : undefined,
+    popularity: w.fame, addedAt: added.get(key(w)) || undefined, reviewed: w.checked || undefined, source: w.source, link: w.link || undefined,
+  };
+};
+const live = [...all.values()].filter((w) => !w.hide && NAMES[w.type]).sort((a, b) => (b.fame || 0) - (a.fame || 0));
+// recomeça as pastas que este programa mesmo gera, para não sobrar arquivo de obra que saiu
+for (const d of ["v1/search/", "v1/text/"]) { rmSync(at(d), { recursive: true, force: true }); mkdirSync(at(d), { recursive: true }); }
+for (const f of readdirSync(at("v1/"))) if (/^[a-z]+-\d+\.json$/.test(f)) rmSync(at("v1/" + f));
+const PAGE = 1000;
+for (const type of Object.keys(NAMES)) {
+  const items = live.filter((w) => w.type === type).map(pub), pages = Math.max(1, Math.ceil(items.length / PAGE)), name = (n) => `${type}${n > 1 ? "-" + n : ""}.json`;
+  for (let n = 1; n <= pages; n++) writeFileSync(at("v1/" + name(n)), JSON.stringify({ updatedAt, type, count: items.length, page: n, pages, next: n < pages ? SITE + "api/v1/" + name(n + 1) : undefined, license: SITE + "api/#license", items: items.slice((n - 1) * PAGE, n * PAGE) }));
+  index.collections[type] = { name: NAMES[type], count: items.length, pages, url: `${SITE}api/v1/${type}.json`, withDescription: items.filter((x) => x.description).length, withCover: items.filter((x) => x.cover).length };
+}
+// busca: um arquivo pequeno para cada começo de palavra; textos: cem gavetas por categoria
+const boxes = {}, third = {}, drawers = {}, HEAVY = 500;
+for (const w of live) {
+  const name = [w.en, w.pt, w.title, kindOf(w) === "Série" ? "" : w.by].join(" "), pack = packWork(w);
+  for (const p of prefixes(name)) (boxes[p] ||= []).push(pack);
+  for (const p of prefixes(name, 3)) if (p.length === 3) (third[p] ||= []).push(pack);
+  if (w.desc || w.descEn) (drawers[`${w.type}-${shardOf(key(w))}`] ||= {})[key(w)] = [w.desc || "", w.descEn || ""];
+}
+const put = (p, d) => writeFileSync(at(`v1/search/${p}.json`), JSON.stringify(d));
+let files = 0, top = ["", 0];
+const count = (p, l) => { files++; if (l.length > top[1]) top = [p, l.length]; };
+for (const [p, l] of Object.entries(boxes)) { const split = l.length > HEAVY && p !== "_"; put(p, split ? { split, works: l.slice(0, 150) } : { works: l }); count(p, split ? l.slice(0, 150) : l); }
+for (const [p, l] of Object.entries(third)) if (boxes[p.slice(0, 2)]?.length > HEAVY) { put(p, { works: l }); count(p, l); }
+for (const [p, l] of Object.entries(drawers)) writeFileSync(at(`v1/text/${p}.json`), JSON.stringify(l));
+// o que entrou ou saiu por último
+const today = updatedAt.slice(0, 10), when = (w) => (w.date && w.date <= today ? w.date : added.get(key(w)) || "");
+const fresh = live.filter(when).sort((a, b) => when(b).localeCompare(when(a)) || b.fame - a.fame).slice(0, 200).map(pub);
+writeFileSync(at("v1/new.json"), JSON.stringify({ updatedAt, count: fresh.length, items: fresh }));
+index.total = live.length;
+index.search = { url: SITE + "api/v1/search/{first two letters}.json", files };
+index.new = SITE + "api/v1/new.json";
+index.releases = SITE + "api/lancamentos.json";
+writeFileSync(at("v1/index.json"), JSON.stringify(index, null, 1));
+console.log(Object.entries(index.collections).map(([k, c]) => `${k}: ${c.count} obras, ${c.withDescription} com descrição`).join("\n"));
+console.log("total:", live.length, "| busca:", files, "arquivos, o maior com", top[1], `obras (${top[0]})`, "| textos:", Object.keys(drawers).length, "arquivos");
+console.log("edições:", Object.values(edits).reduce((n, m) => n + Object.keys(m).length, 0), "| capas nossas:", Object.keys(arts).length);

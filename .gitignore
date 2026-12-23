@@ -1,0 +1,5 @@
+node_modules
+*.tmp
+*.log
+api/v1
+api/capas
