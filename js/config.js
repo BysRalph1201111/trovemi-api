@@ -57,7 +57,7 @@ export const ads = { client: "", side: "", feed: "" };
 export const onlyOurs = false;
 
 // Onde ficam os arquivos da nossa API, em ordem de preferência
-export const apiBase = ["api/"];
+export const apiBase = ["https://bysralph1201111.github.io/trovemi-api/", "api/"];
 
 // Quem responde pelo site, mostrado nos Termos e na Política de Privacidade.
 // O e-mail fica público: use um só para o site.

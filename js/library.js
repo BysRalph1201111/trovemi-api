@@ -60,7 +60,7 @@ export function plain(it) {
 // ---------------- base de obras ----------------
 export const works = []; // o número na lista identifica cada obra na tela, por isso nada sai dela
 export const byId = new Map(), byTitle = new Map();
-const BUCKET = { game: ["game", "Jogo"], movie: ["movie", "Filme"], tv: ["movie", "Série"], anime: ["anime", "Filme de anime"], animetv: ["anime", "Série"], book: ["book", ""], music: ["music", "Álbum"] };
+const BUCKET = { game: ["game", "Jogo"], movie: ["movie", "Filme"], tv: ["movie", "Série"], anime: ["anime", "Filme de anime"], animetv: ["anime", "Série"], book: ["book", ""], music: ["music", "Álbum"], song: ["music", "Música"], soap: ["movie", "Série"], manga: ["book", ""] };
 const linkOf = (source, id) => (source === "tvmaze" ? "https://www.tvmaze.com/shows/" + id : source === "openlibrary" ? "https://openlibrary.org" + id : /^Q\d+$/.test(id) ? "https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/" + id : "");
 export const coverUrl = (c) => (typeof c === "number" ? `https://covers.openlibrary.org/b/id/${c}-M.jpg` : c[0] === "~" ? "https://upload.wikimedia.org/wikipedia/" + c.slice(1) : c[0] === "^" ? "https://static.tvmaze.com/uploads/images/medium_portrait/" + c.slice(1) : c);
 function put(w) {
@@ -83,7 +83,7 @@ const FROM = { tv: "tvmaze", animetv: "tvmaze", book: "openlibrary" };
 const slim = (c) => { const m = String(c).match(/^https:\/\/covers\.openlibrary\.org\/b\/id\/(\d+)-M\.jpg$/); return m ? +m[1] : c.replace("https://upload.wikimedia.org/wikipedia/", "~").replace("https://static.tvmaze.com/uploads/images/medium_portrait/", "^"); };
 export const fromBase = (bucket, id, b, fame) => {
   const [type, kind] = BUCKET[bucket], source = FROM[bucket] || "wikipedia";
-  return { type, title: lang === "pt" && b.pt ? b.pt : b.t, en: b.t, year: String(b.y || ""), cover: coverUrl(b.c), subtitle: subFor(type, kind, b.by), source, sourceId: id, link: linkOf(source, id), genres: b.g || [], by: b.by || "", fame };
+  return { type, title: lang === "pt" && b.pt ? b.pt : b.t, en: b.t, year: String(b.y || ""), cover: coverUrl(b.c), subtitle: subFor(type, kind, b.by), source, sourceId: id, link: source === "wikipedia" && b.w && !b.w[0] ? "https://www.wikidata.org/wiki/Special:GoToLinkedPage/ptwiki/" + id : linkOf(source, id), genres: b.g || [], by: b.by || "", fame };
 };
 // [categoria, tipo, nome, nome em português, ano, capa, fonte, código, gêneros, autoria, fama, link quando não dá para deduzir]
 export const packWork = (w) => [w.type, kindOf(w), w.en || w.pt || w.title, w.pt || "", w.year || "", w.cover ? slim(w.cover) : "", w.source, w.sourceId, w.genres || [], w.by || "", w.fame || 0, ...(w.link && w.link !== linkOf(w.source, w.sourceId) ? [w.link] : [])];
@@ -93,9 +93,12 @@ const head = (w, n = 2) => (/^[a-z0-9]{2}/.test(w) ? w.slice(0, 2) + (n > 2 ? w.
 export const prefixes = (text, k) => { const l = norm(text).split(" ").filter(Boolean), m = l.filter((x) => !DULL.has(x)); return new Set((m.length ? m : l).map((x) => head(x, k))); };
 export const shardOf = (id) => { let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 100; };
 // primeiro o endereço que se atualiza sozinho, se houver; depois a cópia que veio com o site
+const down = new Map();
 export async function ourFile(path) {
   for (const base of apiBase) {
+    if (down.get(base) > Date.now()) continue;
     const r = await fetch(base + path).catch(() => null);
+    if (!r || r.status >= 500) down.set(base, Date.now() + 3e5); // fora do ar: cinco minutos sem insistir
     if (r?.ok && /json/.test(r.headers.get("content-type") || "")) return r.json();
     if (r?.status === 404 && base !== apiBase.at(-1)) continue;
   }

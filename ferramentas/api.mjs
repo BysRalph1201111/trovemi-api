@@ -1,7 +1,7 @@
 // Gera a API pública do Trovemi em api/v1/: a base (api/obras.json), os lançamentos e as edições
 // feitas pelo perfil oficial no Catálogo, mais a base completa (ferramentas/base/). Rode antes de publicar: node ferramentas/api.mjs
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from "node:fs";
-import { parseWorks, fromEdit, kindOf, artId, fromBase, prefixes, shardOf, packWork } from "../js/library.js";
+import { parseWorks, fromEdit, kindOf, artId, fromBase, prefixes, shardOf, packWork, norm } from "../js/library.js";
 const at = (f) => new URL("../api/" + f, import.meta.url);
 const read = (f, d) => (existsSync(at(f)) ? JSON.parse(readFileSync(at(f), "utf8")) : d);
 const SITE = "https://trovemi.web.app/", DB = (process.env.TROVEMI_DB || "https://firestore.googleapis.com") + "/v1/projects/librio-listas/databases/(default)/documents/";
@@ -23,11 +23,15 @@ parseWorks(read("obras.json", {}), (w) => {
 });
 // base completa: obras que não cabem no arquivo das recomendações, e os textos de todas
 const texts = new Map(), added = new Map();
-for (const bucket of ["game", "movie", "tv", "anime", "animetv", "book", "music"]) {
+const shows = new Set(); // novela que já veio do catálogo de séries não entra duas vezes
+for (const bucket of ["game", "movie", "tv", "anime", "animetv", "book", "music", "song", "soap", "manga"]) {
   const file = new URL(`./base/${bucket}.json`, import.meta.url);
   if (!existsSync(file)) continue;
   const list = Object.entries(JSON.parse(readFileSync(file, "utf8"))).filter(([, w]) => w.t && w.c).sort((a, b) => (b[1].n || 0) - (a[1].n || 0));
   list.forEach(([id, b], i) => {
+    const same = [b.t, b.pt].filter(Boolean).map((t) => `${norm(t)}|${b.y}`);
+    if (bucket === "tv") same.forEach((x) => shows.add(x));
+    if (bucket === "soap" && same.some((x) => shows.has(x))) return;
     const w = fromBase(bucket, id, b, Math.round(30 * (1 - i / list.length))), k = key(w);
     if (!all.has(k)) all.set(k, { ...w, pt: b.pt || "" });
     else if (b.pt && !all.get(k).pt) all.get(k).pt = b.pt;

@@ -45,9 +45,11 @@ const sparql = async (q) => (await json("https://query.wikidata.org/sparql?forma
 
 // ---------------- o que está guardado ----------------
 // obra: { k: tipo de lista, t, pt, y, c, id, g, by, n, add, d: { pt, en }, ask: dia em que o texto foi procurado }
-const TYPES = ["game", "movie", "tv", "anime", "animetv", "book", "music"], base = {};
+const TYPES = ["game", "movie", "tv", "anime", "animetv", "book", "music", "song", "soap", "manga"], base = {};
+// --so=game,music cuida só destes (para dividir uma coleta grande entre duas máquinas)
+const ONLY = process.argv.find((a) => a.startsWith("--so="))?.slice(5).split(",").filter(Boolean) || [];
 for (const k of TYPES) base[k] = existsSync(at(k + ".json")) ? JSON.parse(readFileSync(at(k + ".json"), "utf8")) : {};
-const save = (k) => { writeFileSync(at(k + ".tmp"), JSON.stringify(base[k])); renameSync(at(k + ".tmp"), at(k + ".json")); };
+const save = (k) => { writeFileSync(at(k + ".tmp"), JSON.stringify(base[k]), { flush: true }); renameSync(at(k + ".tmp"), at(k + ".json")); };
 const log = (...a) => console.log(new Date().toTimeString().slice(0, 8), ...a);
 const BAD = /porn|hentai|eroge|\berotic/i;
 // a base antiga entra primeiro; ela continua sendo a das recomendações
@@ -59,31 +61,43 @@ parseWorks(JSON.parse(readFileSync(new URL("../api/obras.json", import.meta.url)
   old++;
 });
 
-const WD = { game: ["Q7889", 9, "P178"], movie: ["Q11424", 24, "P57"], anime: ["Q20650540", 4, "P57"], music: ["Q482994", 12, "P175"] };
+// Para cada lista: autoria, classe das novidades do dia e as buscas que fazem a base crescer.
+// O número é em quantas línguas a obra tem página; o que é do Brasil entra com bem menos.
+const cls = (...q) => `VALUES ?t { ${q.map((x) => "wd:" + x).join(" ")} } ?i wdt:P31 ?t`, inPt = "?a schema:about ?i ; schema:isPartOf <https://pt.wikipedia.org/>";
+const FILMS = ["Q29168811", "Q202866", "Q24862", "Q506240", "Q18011172", "Q93204", "Q24869", "Q17517379", "Q220898", "Q226730", "Q31235", "Q24856"];
+const WD = {
+  game: { by: "P178", day: "Q7889", grow: [["?i wdt:P31 wd:Q7889", 4], ["?t wdt:P279+ wd:Q7889 . ?i wdt:P31 ?t", 4]] },
+  movie: { by: "P57", day: "Q11424", grow: [["?i wdt:P31 wd:Q11424", 12], [cls(...FILMS), 10], [`?i wdt:P495 wd:Q155 ; wdt:P31 wd:Q11424 . ${inPt}`, 2]] },
+  anime: { by: "P57", day: "Q20650540", grow: [["?i wdt:P31 wd:Q20650540", 3]] },
+  music: { by: "P175", day: "Q482994", grow: [["?i wdt:P31 wd:Q482994", 8], [`${cls("Q482994", "Q208569", "Q169930")} ; wdt:P175/wdt:P27 wd:Q155 . ${inPt}`, 1]] },
+  song: { by: "P175", day: "Q134556", grow: [[cls("Q134556", "Q105543609", "Q7366"), 14], [`${cls("Q134556", "Q105543609", "Q7366")} ; wdt:P175/wdt:P27 wd:Q155 . ${inPt}`, 2]] },
+  soap: { by: "P449", day: "Q15416", grow: [[`?i wdt:P495 wd:Q155 ; wdt:P31/wdt:P279* wd:Q15416 . ${inPt}`, 1]] },
+  manga: { by: "P50", day: "Q21198342", grow: [["?i wdt:P31 wd:Q21198342", 6]] },
+};
 const clean = (t) => t?.replace(/ \([^)]*\)$/, "") || "";
 async function fill(k, ids) {
-  const by = WD[k][2], parts = chunk(ids, 150);
+  const by = WD[k].by, parts = chunk(ids, 150);
   await Promise.all(parts.map(async (c) => {
-    const rows = await sparql(`SELECT ?i ?n (MIN(?d) AS ?y) (GROUP_CONCAT(DISTINCT ?gl;separator="|") AS ?g) (GROUP_CONCAT(DISTINCT ?bl;separator="|") AS ?b) (SAMPLE(?en) AS ?e) (SAMPLE(?pt) AS ?p) WHERE { VALUES ?i { ${c.map((x) => "wd:" + x).join(" ")} } ?i wikibase:sitelinks ?n . ?ea schema:about ?i ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?en . OPTIONAL { ?pa schema:about ?i ; schema:isPartOf <https://pt.wikipedia.org/> ; schema:name ?pt } OPTIONAL { ?i wdt:P577 ?d } OPTIONAL { ?i wdt:P136 ?gi . ?gi rdfs:label ?gl FILTER(LANG(?gl)="en") } OPTIONAL { ?i wdt:${by} ?bi . ?bi rdfs:label ?bl FILTER(LANG(?bl)="en"||LANG(?bl)="mul") } } GROUP BY ?i ?n`);
+    const rows = await sparql(`SELECT ?i ?n (MIN(?d) AS ?y) (GROUP_CONCAT(DISTINCT ?gl;separator="|") AS ?g) (GROUP_CONCAT(DISTINCT ?bl;separator="|") AS ?b) (SAMPLE(?en) AS ?e) (SAMPLE(?pt) AS ?p) WHERE { VALUES ?i { ${c.map((x) => "wd:" + x).join(" ")} } ?i wikibase:sitelinks ?n . OPTIONAL { ?ea schema:about ?i ; schema:isPartOf <https://en.wikipedia.org/> ; schema:name ?en } OPTIONAL { ?pa schema:about ?i ; schema:isPartOf <https://pt.wikipedia.org/> ; schema:name ?pt } OPTIONAL { ?i wdt:P577|wdt:P580 ?d } OPTIONAL { ?i wdt:P136 ?gi . ?gi rdfs:label ?gl FILTER(LANG(?gl)="en") } OPTIONAL { ?i wdt:${by} ?bi . ?bi rdfs:label ?bl FILTER(LANG(?bl)="en"||LANG(?bl)="mul") } } GROUP BY ?i ?n`);
     for (const r of rows) {
-      if (BAD.test(r.g)) continue;
+      if (BAD.test(r.g) || (!r.e && !r.p)) continue; // sem página em inglês nem em português
       const pt = clean(r.p), en = clean(r.e);
-      base[k][r.i] = { t: en, pt: pt && pt !== en ? pt : "", y: r.y?.slice(0, 4) || "", c: "", g: toGenres((r.g || "").split("|"), k), by: [...new Set((r.b || "").split("|"))].filter(Boolean).slice(0, 2).join(", "), n: +r.n, add: TODAY, ...base[k][r.i], w: [r.e, r.p || ""] };
+      base[k][r.i] = { t: en || pt, pt: pt && en && pt !== en ? pt : "", y: r.y?.slice(0, 4) || "", c: "", g: toGenres((r.g || "").split("|"), { song: "music", soap: "movie", manga: "book" }[k] || k), by: [...new Set((r.b || "").split("|"))].filter(Boolean).slice(0, 2).join(", "), n: +r.n, add: TODAY, ...base[k][r.i], w: [r.e || "", r.p || ""] };
     }
   }).map((p) => p.catch((e) => log(k, "lote falhou:", e.message))));
   save(k);
 }
 async function wikidata(k) {
-  const [cls, min] = WD[k];
   if (GROW) {
-    const l = await sparql(`SELECT DISTINCT ?i WHERE { ?i wdt:P31 wd:${cls}; wikibase:sitelinks ?n. FILTER(?n>=${min}) }`);
-    const need = l.map((x) => x.i).filter((id) => /^Q\d+$/.test(id) && !base[k][id]);
+    const l = [];
+    for (const [q, min] of WD[k].grow) l.push(...(await sparql(`SELECT DISTINCT ?i WHERE { ${q} . ?i wikibase:sitelinks ?n . FILTER(?n>=${min}) }`).catch((e) => (log(k, "busca falhou:", e.message), []))));
+    const need = [...new Set(l.map((x) => x.i))].filter((id) => /^Q\d+$/.test(id) && !base[k][id]);
     log(k, l.length, "conhecidas,", need.length, "novas para nós");
     await fill(k, need);
   } else {
     // do dia a dia: o que saiu há pouco ou está para sair e já tem páginas em algumas línguas
     const Y = +TODAY.slice(0, 4);
-    const l = await sparql(`SELECT DISTINCT ?i WHERE { ?i wdt:P577 ?d . hint:Prior hint:rangeSafe true . FILTER(?d >= "${Y - 1}-07-01T00:00:00Z"^^xsd:dateTime && ?d <= "${Y + 2}-01-01T00:00:00Z"^^xsd:dateTime) ?i wdt:P31 wd:${cls} ; wikibase:sitelinks ?n . FILTER(?n>=3) }`);
+    const l = await sparql(`SELECT DISTINCT ?i WHERE { ?i wdt:P577 ?d . hint:Prior hint:rangeSafe true . FILTER(?d >= "${Y - 1}-07-01T00:00:00Z"^^xsd:dateTime && ?d <= "${Y + 2}-01-01T00:00:00Z"^^xsd:dateTime) ?i wdt:P31 wd:${WD[k].day} ; wikibase:sitelinks ?n . FILTER(?n>=3) }`);
     await fill(k, l.map((x) => x.i).filter((id) => /^Q\d+$/.test(id) && !base[k][id]));
   }
   // as antigas não têm o nome da página guardado
@@ -100,10 +114,14 @@ async function wiki(lang, titles, pics) {
 // as capas vão antes dos textos: sem capa a obra não entra na busca
 async function covers(k) {
   const all = Object.values(base[k]).filter((w) => w.w).sort((a, b) => (b.n || 0) - (a.n || 0));
-  await Promise.all(chunk(all.filter((w) => !w.c && w.pic !== TODAY), 50).map(async (c) => {
-    try { const got = await wiki("en", c.map((w) => w.w[0]), true); for (const w of c) { const x = got.get(w.w[0]); if (x?.thumbnail) w.c = x.thumbnail.source.split("?")[0]; w.pic = TODAY; } save(k); } catch (e) { log(k, "capas falhou:", e.message); }
-  }));
-  for (const w of all) if (w.c) delete w.pic;
+  // primeiro a página em inglês; o que ficar sem capa tenta a página em português.
+  // quem já não tinha capa nas duas só é procurado de novo depois de um mês
+  const old = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+  for (const [lang, i, mark] of [["en", 0, "pic"], ["pt", 1, "picPt"]])
+    await Promise.all(chunk(all.filter((w) => !w.c && w.w[i] && (w[mark] || "") < old), 50).map(async (c) => {
+      try { const got = await wiki(lang, c.map((w) => w.w[i]), true); for (const w of c) { const x = got.get(w.w[i]); if (x?.thumbnail) w.c = x.thumbnail.source.split("?")[0]; w[mark] = TODAY; } save(k); } catch (e) { log(k, "capas falhou:", e.message); }
+    }));
+  for (const w of all) if (w.c) { delete w.pic; delete w.picPt; }
   save(k);
   log(k, "capas", all.filter((w) => w.c).length, "de", all.length);
 }
@@ -182,9 +200,10 @@ async function books() {
   log("livros", Object.keys(base.book).length);
 }
 
-const jobs = { game: () => wikidata("game"), movie: () => wikidata("movie"), anime: () => wikidata("anime"), music: () => wikidata("music"), shows, books };
+const jobs = { game: () => wikidata("game"), movie: () => wikidata("movie"), anime: () => wikidata("anime"), music: () => wikidata("music"), song: () => wikidata("song"), soap: () => wikidata("soap"), manga: () => wikidata("manga"), shows, books };
+if (ONLY.length) for (const n of Object.keys(jobs)) if (!ONLY.includes(n)) delete jobs[n];
 const bad = [];
 await Promise.all(Object.entries(jobs).map(([n, f]) => f().catch((e) => { bad.push(n); log(n, "FALHOU:", e.message); })));
-await abouts();
+if (!ONLY.length) await abouts();
 for (const k of TYPES) { const l = Object.values(base[k]); console.log(k, l.length, "obras |", l.filter((w) => w.c).length, "com capa |", l.filter((w) => w.d?.pt).length, "texto pt |", l.filter((w) => w.d?.en).length, "texto en"); }
-if (bad.length === 6) process.exit(1); // nada respondeu: melhor avisar do que publicar igual
+if (bad.length === Object.keys(jobs).length) process.exit(1); // nada respondeu: melhor avisar do que publicar igual
