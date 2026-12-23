@@ -83,7 +83,7 @@ const FROM = { tv: "tvmaze", animetv: "tvmaze", book: "openlibrary" };
 const slim = (c) => { const m = String(c).match(/^https:\/\/covers\.openlibrary\.org\/b\/id\/(\d+)-M\.jpg$/); return m ? +m[1] : c.replace("https://upload.wikimedia.org/wikipedia/", "~").replace("https://static.tvmaze.com/uploads/images/medium_portrait/", "^"); };
 export const fromBase = (bucket, id, b, fame) => {
   const [type, kind] = BUCKET[bucket], source = FROM[bucket] || "wikipedia";
-  return { type, title: lang === "pt" && b.pt ? b.pt : b.t, en: b.t, year: String(b.y || ""), cover: coverUrl(b.c), subtitle: subFor(type, kind, b.by), source, sourceId: id, link: source === "wikipedia" && b.w && !b.w[0] ? "https://www.wikidata.org/wiki/Special:GoToLinkedPage/ptwiki/" + id : linkOf(source, id), genres: b.g || [], by: b.by || "", fame };
+  return { type, title: lang === "pt" && b.pt ? b.pt : b.t, en: b.t, year: String(b.y || ""), cover: b.c ? coverUrl(b.c) : "", subtitle: subFor(type, kind, b.by), source, sourceId: id, link: source === "wikipedia" && b.w && !b.w[0] ? "https://www.wikidata.org/wiki/Special:GoToLinkedPage/ptwiki/" + id : linkOf(source, id), genres: b.g || [], by: b.by || "", fame };
 };
 // [categoria, tipo, nome, nome em português, ano, capa, fonte, código, gêneros, autoria, fama, link quando não dá para deduzir]
 export const packWork = (w) => [w.type, kindOf(w), w.en || w.pt || w.title, w.pt || "", w.year || "", w.cover ? slim(w.cover) : "", w.source, w.sourceId, w.genres || [], w.by || "", w.fame || 0, ...(w.link && w.link !== linkOf(w.source, w.sourceId) ? [w.link] : [])];

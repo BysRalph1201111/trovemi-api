@@ -27,7 +27,8 @@ const shows = new Set(); // novela que já veio do catálogo de séries não ent
 for (const bucket of ["game", "movie", "tv", "anime", "animetv", "book", "music", "song", "soap", "manga"]) {
   const file = new URL(`./base/${bucket}.json`, import.meta.url);
   if (!existsSync(file)) continue;
-  const list = Object.entries(JSON.parse(readFileSync(file, "utf8"))).filter(([, w]) => w.t && w.c).sort((a, b) => (b[1].n || 0) - (a[1].n || 0));
+  // sem capa só entra obra conhecida: o site desenha uma capa com o nome, e o Painel pode pôr outra
+  const list = Object.entries(JSON.parse(readFileSync(file, "utf8"))).filter(([, w]) => w.t && (w.c || (w.w && w.n >= 8))).sort((a, b) => (b[1].n || 0) - (a[1].n || 0));
   list.forEach(([id, b], i) => {
     const same = [b.t, b.pt].filter(Boolean).map((t) => `${norm(t)}|${b.y}`);
     if (bucket === "tv") same.forEach((x) => shows.add(x));
