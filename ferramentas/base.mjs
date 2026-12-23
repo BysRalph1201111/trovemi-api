@@ -45,7 +45,7 @@ const sparql = async (q) => (await json("https://query.wikidata.org/sparql?forma
 
 // ---------------- o que está guardado ----------------
 // obra: { k: tipo de lista, t, pt, y, c, id, g, by, n, add, d: { pt, en }, ask: dia em que o texto foi procurado }
-const TYPES = ["game", "movie", "tv", "anime", "animetv", "book", "music", "song", "soap", "manga"], base = {};
+const TYPES = ["game", "movie", "tv", "anime", "animetv", "book", "music", "song", "soap", "manga", "novel"], base = {};
 // --so=game,music cuida só destes (para dividir uma coleta grande entre duas máquinas)
 const ONLY = process.argv.find((a) => a.startsWith("--so="))?.slice(5).split(",").filter(Boolean) || [];
 for (const k of TYPES) base[k] = existsSync(at(k + ".json")) ? JSON.parse(readFileSync(at(k + ".json"), "utf8")) : {};
@@ -65,6 +65,8 @@ parseWorks(JSON.parse(readFileSync(new URL("../api/obras.json", import.meta.url)
 // O número é em quantas línguas a obra tem página; o que é do Brasil entra com bem menos.
 const cls = (...q) => `VALUES ?t { ${q.map((x) => "wd:" + x).join(" ")} } ?i wdt:P31 ?t`, inPt = "?a schema:about ?i ; schema:isPartOf <https://pt.wikipedia.org/>";
 const FILMS = ["Q29168811", "Q202866", "Q24862", "Q506240", "Q18011172", "Q93204", "Q24869", "Q17517379", "Q220898", "Q226730", "Q31235", "Q24856"];
+// francês, espanhol, alemão, russo, italiano, japonês, português, sueco, polonês, tcheco, grego antigo, latim, norueguês, dinamarquês, holandês, chinês, coreano
+const LANGS = "Q150 Q1321 Q188 Q7737 Q652 Q5287 Q5146 Q750553 Q9027 Q809 Q9056 Q35497 Q397 Q9043 Q9035 Q7411 Q7850 Q9176".split(" "); // a lista inteira de uma vez estoura o tempo
 const WD = {
   game: { by: "P178", day: "Q7889", grow: [["?i wdt:P31 wd:Q7889", 4], ["?t wdt:P279+ wd:Q7889 . ?i wdt:P31 ?t", 4]] },
   movie: { by: "P57", day: "Q11424", grow: [["?i wdt:P31 wd:Q11424", 12], [cls(...FILMS), 10], [`?i wdt:P495 wd:Q155 ; wdt:P31 wd:Q11424 . ${inPt}`, 2]] },
@@ -73,6 +75,8 @@ const WD = {
   song: { by: "P175", day: "Q134556", grow: [[cls("Q134556", "Q105543609", "Q7366"), 14], [`${cls("Q134556", "Q105543609", "Q7366")} ; wdt:P175/wdt:P27 wd:Q155 . ${inPt}`, 2]] },
   soap: { by: "P449", day: "Q15416", grow: [[`?i wdt:P495 wd:Q155 ; wdt:P31/wdt:P279* wd:Q15416 . ${inPt}`, 1]] },
   manga: { by: "P50", day: "Q21198342", grow: [["?i wdt:P31 wd:Q21198342", 6]] },
+  // livros famosos que a Open Library não trouxe; quem é do Brasil entra com bem menos línguas
+  novel: { by: "P50", day: "Q7725634", grow: [...["Q47461344", "Q277759", "Q1667921"].map((x) => [`?i wdt:P31 wd:${x}`, 12]), ...LANGS.map((x) => [`?i wdt:P31 wd:Q7725634 ; wdt:P407 wd:${x}`, 12]), ["?i wdt:P7937 wd:Q8261 ; wdt:P407 wd:Q1860", 14], [`${cls("Q7725634", "Q8261", "Q571", "Q47461344", "Q149537", "Q49084", "Q12106333", "Q1279564")} ; wdt:P50/wdt:P27 wd:Q155 . ${inPt}`, 1]] },
 };
 const clean = (t) => t?.replace(/ \([^)]*\)$/, "") || "";
 async function fill(k, ids) {
@@ -82,7 +86,7 @@ async function fill(k, ids) {
     for (const r of rows) {
       if (BAD.test(r.g) || (!r.e && !r.p)) continue; // sem página em inglês nem em português
       const pt = clean(r.p), en = clean(r.e);
-      base[k][r.i] = { t: en || pt, pt: pt && en && pt !== en ? pt : "", y: r.y?.slice(0, 4) || "", c: "", g: toGenres((r.g || "").split("|"), { song: "music", soap: "movie", manga: "book" }[k] || k), by: [...new Set((r.b || "").split("|"))].filter(Boolean).slice(0, 2).join(", "), n: +r.n, add: TODAY, ...base[k][r.i], w: [r.e || "", r.p || ""] };
+      base[k][r.i] = { t: en || pt, pt: pt && en && pt !== en ? pt : "", y: r.y?.slice(0, 4) || "", c: "", g: toGenres((r.g || "").split("|"), { song: "music", soap: "movie", manga: "book", novel: "book" }[k] || k), by: [...new Set((r.b || "").split("|"))].filter(Boolean).slice(0, 2).join(", "), n: +r.n, add: TODAY, ...base[k][r.i], w: [r.e || "", r.p || ""] };
     }
   }).map((p) => p.catch((e) => log(k, "lote falhou:", e.message))));
   save(k);
@@ -173,6 +177,47 @@ async function shows() {
   save("tv"); save("animetv");
 }
 
+// Outros nomes para a busca: "O Poderoso Chefão", "Um Sonho de Liberdade", "GTA 5". Ficam em `o`.
+const plainName = (s) => norm(s).length > 1 && s.length < 70 && /^[\p{Script=Latin}\p{N}\p{P}\p{S}\p{Zs}]+$/u.test(s) && !/\((trilha|banda sonora|álbum|personagem)/i.test(s);
+const giveNames = (w, l) => { const has = new Set([w.t, w.pt].map((x) => norm(x || ""))), o = []; for (const x of [...(w.o || []), ...l].map(clean)) if (plainName(x) && !has.has(norm(x)) && o.length < 10) { has.add(norm(x)); o.push(x); } if (o.length) w.o = o; };
+async function names() {
+  const due = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10);
+  for (const k of TYPES.filter((k) => k !== "music" && k !== "song" && (!ONLY.length || ONLY.includes(k) || (/^(tv|animetv)$/.test(k) && ONLY.includes("shows")) || (k === "book" && ONLY.includes("books"))))) {
+    // séries e livros são ligados ao Wikidata pelo código do TVmaze e da Open Library
+    const maze = k === "tv" || k === "animetv" ? "P8600" : k === "book" ? "P648" : "", need = Object.keys(base[k]).filter((id) => (maze || /^Q\d+$/.test(id)) && (base[k][id].nm || "") < due);
+    await Promise.all(chunk(need, 200).map(async (c) => {
+      try {
+        const pick = maze ? `VALUES ?m { ${c.map((x) => `"${x.replace("/works/", "")}"`).join(" ")} } ?i wdt:${maze} ?m .` : `VALUES ?i { ${c.map((x) => "wd:" + x).join(" ")} }`;
+        const rows = await sparql(`SELECT ${maze ? "(?m AS ?id)" : "(?i AS ?id)"} ?a (LANG(?a) AS ?l) ?main WHERE { ${pick} { ?i rdfs:label ?a . BIND(1 AS ?main) FILTER(LANG(?a) IN ("pt","pt-br")) } UNION { ?i skos:altLabel ?a . BIND(0 AS ?main) FILTER(LANG(?a) IN ("pt","pt-br","en","mul")) } }`);
+        const by = new Map(c.map((id) => [id, []]));
+        for (const r of rows) by.get(k === "book" ? "/works/" + r.id : r.id)?.push(r);
+        for (const [id, l] of by) {
+          const w = base[k][id], of = (lang, main) => l.filter((r) => r.l === lang && (main === undefined || r.main === main)).map((r) => clean(r.a)), other = (x) => plainName(x) && norm(x) !== norm(w.t);
+          // no Brasil vale o nome brasileiro: o rótulo pt-br ou, se só houver um, o nome alternativo pt-br
+          const br = of("pt-br", "1").find(other) || (!w.pt && of("pt-br", "0").filter(other).length === 1 && of("pt-br", "0").find(other)) || "", was = w.pt;
+          if (br && !w.core) w.pt = br;
+          giveNames(w, [...of("pt-br"), was || "", ...of("pt"), ...[...of("en"), ...of("mul")].sort((a, b) => a.length - b.length).slice(0, 7)]);
+          w.nm = TODAY;
+        }
+      } catch (e) { log(k, "nomes falhou:", e.message); }
+    }));
+    save(k);
+  }
+  // quem tem página em português com o título original guarda o nome brasileiro nos redirecionamentos
+  const rest = TYPES.filter((k) => /^(movie|anime|tv|animetv)$/.test(k)).flatMap((k) => Object.values(base[k]).filter((w) => w.w?.[1] && !w.pt && !w.rd && (!ONLY.length || ONLY.includes(k))).map((w) => [w, k])).sort((a, b) => (b[0].n || 0) - (a[0].n || 0));
+  const now = chunk(rest, 50).slice(0, GROW && !process.env.CI ? 999 : 20);
+  log("nomes pela Wikipédia:", now.length, "pedidos");
+  await Promise.all(now.map(async (c, i) => {
+    try {
+      const p = new URLSearchParams({ action: "query", format: "json", formatversion: "2", prop: "redirects", rdlimit: "500", rdnamespace: "0", titles: c.map(([w]) => w.w[1]).join("|") });
+      const d = await json("https://pt.wikipedia.org/w/api.php", {}, p), got = new Map((d.query?.pages || []).map((x) => [x.title, x.redirects || []]));
+      for (const [w] of c) { giveNames(w, (got.get(w.w[1]) || []).map((r) => r.title)); w.rd = 1; }
+      if (i % 10 === 9) for (const k of new Set(c.map((x) => x[1]))) save(k);
+    } catch (e) { log("redirecionamentos falhou:", e.message); }
+  }));
+  for (const k of TYPES) save(k);
+}
+
 const SUB = ["fantasy", "science fiction", "horror", "thriller", "mystery", "romance", "classic literature", "historical fiction", "dystopias", "young adult fiction", "biography", "philosophy", "self-help", "poetry", "adventure", "brazilian literature", "crime", "war", "humor", "literary fiction", "children's fiction", "graphic novels", "manga", "psychology", "history", "business", "short stories", "magic", "detective", "vampires", "contemporary romance", "memoir", "science", "politics", "spanish literature", "french literature", "japanese literature", "russian literature", "portuguese literature", "feminism"];
 async function books() {
   const Y = +TODAY.slice(0, 4), qs = GROW ? SUB.map((s) => [s, `subject:"${s}"`, 200]) : [["", `first_publish_year:${Y}`, 60], ["", `first_publish_year:${Y - 1}`, 60]];
@@ -200,10 +245,13 @@ async function books() {
   log("livros", Object.keys(base.book).length);
 }
 
-const jobs = { game: () => wikidata("game"), movie: () => wikidata("movie"), anime: () => wikidata("anime"), music: () => wikidata("music"), song: () => wikidata("song"), soap: () => wikidata("soap"), manga: () => wikidata("manga"), shows, books };
+const jobs = { game: () => wikidata("game"), movie: () => wikidata("movie"), anime: () => wikidata("anime"), music: () => wikidata("music"), song: () => wikidata("song"), soap: () => wikidata("soap"), manga: () => wikidata("manga"), novel: () => wikidata("novel"), shows, books };
 if (ONLY.length) for (const n of Object.keys(jobs)) if (!ONLY.includes(n)) delete jobs[n];
+// --nomes: só os outros nomes, sem procurar obras
+if (process.argv.includes("--nomes")) for (const n of Object.keys(jobs)) delete jobs[n];
 const bad = [];
 await Promise.all(Object.entries(jobs).map(([n, f]) => f().catch((e) => { bad.push(n); log(n, "FALHOU:", e.message); })));
-if (!ONLY.length) await abouts();
+await names();
+if (!ONLY.length && !process.argv.includes("--nomes")) await abouts();
 for (const k of TYPES) { const l = Object.values(base[k]); console.log(k, l.length, "obras |", l.filter((w) => w.c).length, "com capa |", l.filter((w) => w.d?.pt).length, "texto pt |", l.filter((w) => w.d?.en).length, "texto en"); }
-if (bad.length === Object.keys(jobs).length) process.exit(1); // nada respondeu: melhor avisar do que publicar igual
+if (bad.length && bad.length === Object.keys(jobs).length) process.exit(1); // nada respondeu: melhor avisar do que publicar igual

@@ -60,7 +60,7 @@ export function plain(it) {
 // ---------------- base de obras ----------------
 export const works = []; // o número na lista identifica cada obra na tela, por isso nada sai dela
 export const byId = new Map(), byTitle = new Map();
-const BUCKET = { game: ["game", "Jogo"], movie: ["movie", "Filme"], tv: ["movie", "Série"], anime: ["anime", "Filme de anime"], animetv: ["anime", "Série"], book: ["book", ""], music: ["music", "Álbum"], song: ["music", "Música"], soap: ["movie", "Série"], manga: ["book", ""] };
+const BUCKET = { game: ["game", "Jogo"], movie: ["movie", "Filme"], tv: ["movie", "Série"], anime: ["anime", "Filme de anime"], animetv: ["anime", "Série"], book: ["book", ""], music: ["music", "Álbum"], song: ["music", "Música"], soap: ["movie", "Série"], manga: ["book", ""], novel: ["book", ""] };
 const linkOf = (source, id) => (source === "tvmaze" ? "https://www.tvmaze.com/shows/" + id : source === "openlibrary" ? "https://openlibrary.org" + id : /^Q\d+$/.test(id) ? "https://www.wikidata.org/wiki/Special:GoToLinkedPage/enwiki/" + id : "");
 export const coverUrl = (c) => (typeof c === "number" ? `https://covers.openlibrary.org/b/id/${c}-M.jpg` : c[0] === "~" ? "https://upload.wikimedia.org/wikipedia/" + c.slice(1) : c[0] === "^" ? "https://static.tvmaze.com/uploads/images/medium_portrait/" + c.slice(1) : c);
 function put(w) {
@@ -73,7 +73,7 @@ export function parseWorks(d, put) {
   for (const [k, [type, kind]] of Object.entries(BUCKET))
     for (const [t, pt, year, c, id, g, by, fame] of d[k] || []) {
       const source = k === "tv" || k === "animetv" ? "tvmaze" : k === "book" ? "openlibrary" : "wikipedia";
-      put({ type, title: lang === "pt" && pt ? pt : t, en: t, year: String(year || ""), cover: coverUrl(c), subtitle: subFor(type, kind, by), source, sourceId: id, link: linkOf(source, id), genres: g.map((n) => d.genres[n]), by, fame });
+      put({ type, title: lang === "pt" && pt ? pt : t, en: t, alt: pt || "", year: String(year || ""), cover: coverUrl(c), subtitle: subFor(type, kind, by), source, sourceId: id, link: linkOf(source, id), genres: g.map((n) => d.genres[n]), by, fame });
     }
 }
 // ---------------- base completa ----------------
@@ -83,11 +83,12 @@ const FROM = { tv: "tvmaze", animetv: "tvmaze", book: "openlibrary" };
 const slim = (c) => { const m = String(c).match(/^https:\/\/covers\.openlibrary\.org\/b\/id\/(\d+)-M\.jpg$/); return m ? +m[1] : c.replace("https://upload.wikimedia.org/wikipedia/", "~").replace("https://static.tvmaze.com/uploads/images/medium_portrait/", "^"); };
 export const fromBase = (bucket, id, b, fame) => {
   const [type, kind] = BUCKET[bucket], source = FROM[bucket] || "wikipedia";
-  return { type, title: lang === "pt" && b.pt ? b.pt : b.t, en: b.t, year: String(b.y || ""), cover: b.c ? coverUrl(b.c) : "", subtitle: subFor(type, kind, b.by), source, sourceId: id, link: source === "wikipedia" && b.w && !b.w[0] ? "https://www.wikidata.org/wiki/Special:GoToLinkedPage/ptwiki/" + id : linkOf(source, id), genres: b.g || [], by: b.by || "", fame };
+  return { type, title: lang === "pt" && b.pt ? b.pt : b.t, en: b.t, year: String(b.y || ""), cover: b.c ? coverUrl(b.c) : "", subtitle: subFor(type, kind, b.by), source, sourceId: id, alias: b.o, link: source === "wikipedia" && b.w && !b.w[0] ? "https://www.wikidata.org/wiki/Special:GoToLinkedPage/ptwiki/" + id : linkOf(source, id), genres: b.g || [], by: b.by || "", fame };
 };
-// [categoria, tipo, nome, nome em português, ano, capa, fonte, código, gêneros, autoria, fama, link quando não dá para deduzir]
-export const packWork = (w) => [w.type, kindOf(w), w.en || w.pt || w.title, w.pt || "", w.year || "", w.cover ? slim(w.cover) : "", w.source, w.sourceId, w.genres || [], w.by || "", w.fame || 0, ...(w.link && w.link !== linkOf(w.source, w.sourceId) ? [w.link] : [])];
-const openWork = ([type, kind, t, pt, year, c, source, sourceId, genres, by, fame, link]) => ({ type, title: lang === "pt" && pt ? pt : t, en: t, year: String(year), cover: c ? coverUrl(c) : "", subtitle: subFor(type, kind, by), source, sourceId, link: link || linkOf(source, sourceId), genres, by, fame });
+// [categoria, tipo, nome, nome em português, ano, capa, fonte, código, gêneros, autoria, fama, link quando não dá para deduzir, outros nomes]
+const tail = (w) => { const link = w.link && w.link !== linkOf(w.source, w.sourceId) ? w.link : ""; return w.alias?.length ? [link, w.alias] : link ? [link] : []; };
+export const packWork = (w) => [w.type, kindOf(w), w.en || w.pt || w.title, w.pt || "", w.year || "", w.cover ? slim(w.cover) : "", w.source, w.sourceId, w.genres || [], w.by || "", w.fame || 0, ...tail(w)];
+const openWork = ([type, kind, t, pt, year, c, source, sourceId, genres, by, fame, link, alias]) => ({ alias, type, title: lang === "pt" && pt ? pt : t, en: t, alt: pt || "", year: String(year), cover: c ? coverUrl(c) : "", subtitle: subFor(type, kind, by), source, sourceId, link: link || linkOf(source, sourceId), genres, by, fame });
 const DULL = new Set("a o e as os um uma de da do das dos em no na the of and an to in la le el los les der die das und et y il".split(" "));
 const head = (w, n = 2) => (/^[a-z0-9]{2}/.test(w) ? w.slice(0, 2) + (n > 2 ? w.slice(2, n).match(/^[a-z0-9]*/)[0] : "") : /^[a-z0-9]$/.test(w) ? w : "_");
 export const prefixes = (text, k) => { const l = norm(text).split(" ").filter(Boolean), m = l.filter((x) => !DULL.has(x)); return new Set((m.length ? m : l).map((x) => head(x, k))); };
@@ -158,11 +159,13 @@ export async function findOurs(type, q, all) {
   const n = norm(q);
   if (n.length < 2) return [];
   const [more] = await Promise.all([inBox(n), loadWorks()]);
+  // as obras que já vieram com o site ganham aqui os outros nomes
+  for (const m of more) { const w = byId.get(idOf(m)); if (w) { w.alt ||= m.alt; w.alias = m.alias; } }
   const seen = new Set(works.map(idOf)), rest = [...more, ...news.map((x) => ({ fame: 45, by: "", ...x }))].filter((w) => !seen.has(idOf(w)) && seen.add(idOf(w))).map(dress);
   const words = n.split(" ");
   const score = (w) => {
     let s = 9;
-    for (const t of new Set([w.title, w.en, w.raw?.title].filter(Boolean).map(norm))) s = Math.min(s, t === n ? 0 : t.startsWith(n) ? 1 : ` ${t}`.includes(" " + n) ? 2 : (all && t.includes(n)) || (words.length > 1 && words.every((x) => ` ${t}`.includes(" " + x))) ? 3 : 9);
+    for (const t of new Set([w.title, w.en, w.alt, w.raw?.title, ...(w.alias || [])].filter(Boolean).map(norm))) s = Math.min(s, t === n ? 0 : t.startsWith(n) ? 1 : ` ${t}`.includes(" " + n) ? 2 : (all && t.includes(n)) || (words.length > 1 && words.every((x) => ` ${t}`.includes(" " + x))) ? 3 : 9);
     return s === 9 && n.length > 3 && ` ${norm(w.by)}`.includes(" " + n) ? 4 : s;
   };
   return [...works, ...rest].filter((w) => w.type === type && open(w)).map((w) => [score(w), w]).filter((x) => x[0] < 9)
@@ -170,8 +173,8 @@ export async function findOurs(type, q, all) {
 }
 // a nossa base já respondeu bem? Então não é preciso perguntar às outras fontes
 export function enough(ours, q) {
-  const n = norm(q), hit = (w) => [w.title, w.en, w.by].some((t) => t && norm(t).startsWith(n));
-  return n.length > 2 && ours.length > 0 && hit(ours[0]) && (ours.length > 3 || [ours[0].title, ours[0].en].some((t) => t && norm(t) === n));
+  const n = norm(q), hit = (w) => [w.title, w.en, w.alt, w.by, ...(w.alias || [])].some((t) => t && norm(t).startsWith(n));
+  return n.length > 2 && ours.length > 0 && hit(ours[0]) && (ours.length > 3 || [ours[0].title, ours[0].en, ours[0].alt, ...(ours[0].alias || [])].some((t) => t && norm(t) === n));
 }
 // junta o que veio das fontes, sem repetir o que já é nosso
 export function merge(ours, list) {

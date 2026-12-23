@@ -24,7 +24,7 @@ parseWorks(read("obras.json", {}), (w) => {
 // base completa: obras que não cabem no arquivo das recomendações, e os textos de todas
 const texts = new Map(), added = new Map();
 const shows = new Set(); // novela que já veio do catálogo de séries não entra duas vezes
-for (const bucket of ["game", "movie", "tv", "anime", "animetv", "book", "music", "song", "soap", "manga"]) {
+for (const bucket of ["game", "movie", "tv", "anime", "animetv", "book", "music", "song", "soap", "manga", "novel"]) {
   const file = new URL(`./base/${bucket}.json`, import.meta.url);
   if (!existsSync(file)) continue;
   // sem capa só entra obra conhecida: o site desenha uma capa com o nome, e o Painel pode pôr outra
@@ -32,10 +32,13 @@ for (const bucket of ["game", "movie", "tv", "anime", "animetv", "book", "music"
   list.forEach(([id, b], i) => {
     const same = [b.t, b.pt].filter(Boolean).map((t) => `${norm(t)}|${b.y}`);
     if (bucket === "tv") same.forEach((x) => shows.add(x));
+    // o mesmo livro pode vir da Open Library, com outro título ou ano: basta um nome igual
+    if (bucket === "book") for (const t of [b.t, b.pt, ...(b.o || [])]) if (t) shows.add("livro|" + norm(t));
+    if (bucket === "novel" && [b.t, b.pt, ...(b.o || [])].some((t) => t && shows.has("livro|" + norm(t)))) return;
     if (bucket === "soap" && same.some((x) => shows.has(x))) return;
     const w = fromBase(bucket, id, b, Math.round(30 * (1 - i / list.length))), k = key(w);
     if (!all.has(k)) all.set(k, { ...w, pt: b.pt || "" });
-    else if (b.pt && !all.get(k).pt) all.get(k).pt = b.pt;
+    else Object.assign(all.get(k), b.pt && !all.get(k).pt && { pt: b.pt }, b.o && { alias: b.o });
     if (b.d?.pt || b.d?.en) texts.set(k, b.d);
     if (b.add) added.set(k, b.add);
   });
@@ -73,6 +76,10 @@ for (const [type, m] of Object.entries(edits))
 writeFileSync(at("capas/index.json"), JSON.stringify(arts));
 for (const [a, o] of Object.entries(before)) if (arts[a]?.f !== o.f && existsSync(at("capas/" + o.f))) rmSync(at("capas/" + o.f)); // versões antigas que este programa mesmo gerou
 
+// mangá e anime da mesma história dividem os outros nomes ("Ataque dos Titãs" vale para os dois)
+const twins = new Map();
+for (const w of all.values()) if (w.source !== "openlibrary" && (w.type === "anime" || w.type === "book")) { const k = norm(w.en || w.title); (twins.get(k) || twins.set(k, []).get(k)).push(w); }
+for (const l of twins.values()) if (l.length > 1) { const names = [...new Set(l.flatMap((w) => [...(w.alias || []), w.pt]).filter(Boolean))].slice(0, 14); if (names.length) for (const w of l) w.alias = names; }
 const NAMES = { game: "Games", movie: "Movies and TV", anime: "Anime", book: "Books", music: "Music" };
 const KIND = { Jogo: "game", Filme: "movie", "Filme de anime": "movie", Série: "series", Álbum: "album", EP: "ep", Música: "song", "": "book" };
 const updatedAt = new Date().toISOString(), index = { name: "Trovemi API", version: 1, updatedAt, docs: SITE + "api/", collections: {} };
@@ -99,7 +106,7 @@ for (const type of Object.keys(NAMES)) {
 // busca: um arquivo pequeno para cada começo de palavra; textos: cem gavetas por categoria
 const boxes = {}, third = {}, drawers = {}, HEAVY = 500;
 for (const w of live) {
-  const name = [w.en, w.pt, w.title, kindOf(w) === "Série" ? "" : w.by].join(" "), pack = packWork(w);
+  const name = [w.en, w.pt, w.title, ...(w.alias || []), kindOf(w) === "Série" ? "" : w.by].join(" "), pack = packWork(w);
   for (const p of prefixes(name)) (boxes[p] ||= []).push(pack);
   for (const p of prefixes(name, 3)) if (p.length === 3) (third[p] ||= []).push(pack);
   if (w.desc || w.descEn) (drawers[`${w.type}-${shardOf(key(w))}`] ||= {})[key(w)] = [w.desc || "", w.descEn || ""];
