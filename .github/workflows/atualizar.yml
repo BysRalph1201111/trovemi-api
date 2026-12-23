@@ -23,13 +23,11 @@ jobs:
         env: { SO: "${{ inputs.so }}" }
         run: if [ -n "$SO" ]; then node ferramentas/base.mjs --crescer "--so=$SO"; elif [ "$(date +%u)" = 7 ]; then node ferramentas/base.mjs --crescer; else node ferramentas/base.mjs; fi
       - run: node ferramentas/api.mjs
-      - run: node ferramentas/noticias.mjs
-        continue-on-error: true
       - name: Guardar a base
         run: |
           git config user.name "robo-trovemi"
           git config user.email "robo-trovemi@users.noreply.github.com"
-          git add ferramentas/base api/lancamentos.json api/noticias.json
+          git add ferramentas/base api/lancamentos.json
           git diff --cached --quiet || (git commit -m "Novidades de $(date +%F)" && git pull --rebase -X theirs && git push)
       - uses: actions/upload-pages-artifact@v3
         with: { path: api }

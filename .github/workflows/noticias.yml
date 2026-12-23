@@ -1,0 +1,38 @@
+# De hora em hora: escolhe as notícias do dia e traduz o que o perfil oficial publicou. O site lê direto deste repositório.
+name: Notícias e traduções
+on:
+  schedule: [{ cron: "23 * * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: noticias, cancel-in-progress: false }
+jobs:
+  noticias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node ferramentas/noticias.mjs
+        continue-on-error: true
+      - run: pip install -q py3langid==0.3.0
+      - id: ver
+        run: python ferramentas/traduzir.py --falta
+      - if: steps.ver.outputs.falta != '0'
+        uses: actions/cache@v4
+        with: { path: modelo, key: madlad3b-c32ad0c }
+      - name: Traduzir
+        if: steps.ver.outputs.falta != '0'
+        run: |
+          pip install -q ctranslate2==4.5.0 sentencepiece==0.2.0
+          mkdir -p modelo
+          for f in config.json model.bin sentencepiece.model shared_vocabulary.json; do
+            [ -s modelo/$f ] || curl -fsSL --retry 3 -o modelo/$f "https://huggingface.co/santhosh/madlad400-3b-ct2/resolve/c32ad0cf118807ea6258d14be137547155842723/$f"
+          done
+          python ferramentas/traduzir.py modelo
+      - name: Guardar
+        run: |
+          git config user.name "robo-trovemi"
+          git config user.email "robo-trovemi@users.noreply.github.com"
+          git add api/noticias.json api/traducoes.json
+          git diff --cached --quiet || (git commit -qm "Notícias e traduções" && git pull -q --rebase && git push -q)
