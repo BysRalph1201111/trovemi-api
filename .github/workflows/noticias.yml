@@ -15,6 +15,8 @@ jobs:
         with: { node-version: 22 }
       - run: node ferramentas/noticias.mjs
         continue-on-error: true
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
       - run: pip install -q py3langid==0.3.0
       - id: ver
         run: python ferramentas/traduzir.py --falta
@@ -24,13 +26,14 @@ jobs:
       - name: Traduzir
         if: steps.ver.outputs.falta != '0'
         run: |
-          pip install -q ctranslate2==4.5.0 sentencepiece==0.2.0
+          pip install -q ctranslate2==4.9.3 sentencepiece==0.2.0
           mkdir -p modelo
           for f in config.json model.bin sentencepiece.model shared_vocabulary.json; do
             [ -s modelo/$f ] || curl -fsSL --retry 3 -o modelo/$f "https://huggingface.co/santhosh/madlad400-3b-ct2/resolve/c32ad0cf118807ea6258d14be137547155842723/$f"
           done
           python ferramentas/traduzir.py modelo
       - name: Guardar
+        if: always()
         run: |
           git config user.name "robo-trovemi"
           git config user.email "robo-trovemi@users.noreply.github.com"
