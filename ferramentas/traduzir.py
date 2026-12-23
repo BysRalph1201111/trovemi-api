@@ -19,6 +19,7 @@ def read(f, v):
 
 news = read("noticias.json", {"items": []})["items"]
 old = read("traducoes.json", {})
+names = {x["title"]: [n for n in {x["work"].get(k) for k in ("title", "pt", "en")} if n] for x in news if x.get("title") and x.get("work")}
 want = {x["title"]: x["lang"] for x in news if x.get("title")}  # texto -> idioma de origem
 s = lambda f, k: f.get(k, {}).get("stringValue", "").strip()
 try:
@@ -53,21 +54,44 @@ if todo:
     model = ctranslate2.Translator(str(folder), device="cpu", compute_type="int8", inter_threads=1, intra_threads=os.cpu_count())
 # o que não se traduz: endereço, @pessoa, marca de spoiler e ponto de lista
 KEEP = re.compile(r"(https?://\S+|(?<!\w)@\w+|\|\||^\s*[•\-]\s+|\s\|\s)")
-def pieces(text):
+# manchete em inglês vem Com Todas Maiúsculas: estas palavras comuns voltam ao normal antes de traduzir
+COMMON = set('''a an the and or of for with by in on at to from into after before until during as is are its his her their new first second third final finale last next main key
+announced announces announce reveals reveal revealed unveils confirms confirmed launches launch launched debuts debut premieres premiere gets returns return turns celebrates delayed ends begins starts opens joins adds shows wins
+season seasons episode episodes series trailer teaser visual visuals illustration opening ending theme song songs voice cast staff members member including release schedule date story arc part live-action movie movies film films
+anime manga novel novels book books author authors creator game games spin-off adaptation remake sequel prequel anniversary special event exhibition collaboration limited-edition sales lottery guitar volume chapter chapters character characters
+best most popular ranking more than year years month week winter spring summer autumn fall tv original sound soundtrack album tour director studio production project plans will be who how why what list ahead battle over committee draw draws production'''.split())
+def calm(q):
+    w = q.split(" ")
+    caps = [x for x in w if x[:1].isalpha()]
+    if len(caps) < 4 or sum(x[0].isupper() for x in caps) < 0.6 * len(caps): return q
+    return " ".join(x if i == 0 or x.lower().strip(",.:;!?") not in COMMON or x.isupper() else x.lower() for i, x in enumerate(w))
+TONGUE = {  # nome de idioma: o modelo às vezes troca pelo idioma de chegada
+    "pt": r"portugu|portugie", "en": r"ingl[eê]s|english|anglais|englisch", "es": r"espa[nñ]|spanish|espagnol|spanisch", "fr": r"franc[eê]s|french|fran[cç]ais|franz", "de": r"alem[aãá]|german|allemand|deutsch"}
+fold = lambda t: re.sub(r"[^\w]+", " ", t.lower()).strip()
+def sane(src, out, about):
+    if len(out) > 2.2 * len(src) + 20 or len(out) < 0.35 * len(src): return False
+    if sorted(re.findall(r"\d+", src)) != sorted(re.findall(r"\d+", out)): return False
+    if any(bool(re.search(r, src, re.I)) != bool(re.search(r, out, re.I)) for r in TONGUE.values()): return False
+    if any(re.escape(n) and n + ":" in out and n + ":" not in src for n in about): return False  # subtítulo inventado
+    return not about or any(f" {fold(n)} " in f" {fold(out)} " for n in about) or not any(f" {fold(n)} " in f" {fold(src)} " for n in about)
+def pieces(text, about=()):
     out = []
     for line in re.split(r"(\n+)", text):
+        if line.lstrip().startswith("•"): out.append((line, False)); continue  # lista de obras: fica como está
         for part in KEEP.split(line):
-            if not re.search(r"[^\W\d_]{2}", part) or KEEP.fullmatch(part): out.append((part, False)); continue
+            if not re.search(r"[^\W\d_]{2}", part) or KEEP.fullmatch(part) or fold(part) in map(fold, about) or (" | " in line and part != line and len(part.split()) < 7): out.append((part, False)); continue
             for q in re.split(r"(?<=[.!?…])(\s+)", part): out.append((q, bool(re.search(r"[^\W\d_]{2}", q))))
     return out
 def translate(jobs):  # [(texto, idioma)] -> [texto]
-    parts = [pieces(t) for t, _ in jobs]
+    parts = [pieces(t, names.get(t, ())) for t, _ in jobs]
     flat = [(i, j, q.strip(), lang) for i, (_, lang) in enumerate(jobs) for j, (q, do) in enumerate(parts[i]) if do]
-    res = model.translate_batch([sp.encode(f"<2{lang}> {q}", out_type=str) for _, _, q, lang in flat], beam_size=4, max_batch_size=8, max_decoding_length=200)
+    res = model.translate_batch([sp.encode(f"<2{lang}> {calm(q)}", out_type=str) for _, _, q, lang in flat], beam_size=4, no_repeat_ngram_size=3, max_batch_size=8, max_decoding_length=200)
     ok = [True] * len(jobs)
     for (i, j, q, _), r in zip(flat, res):
         t = sp.decode(r.hypotheses[0]).strip()
-        if not t or len(t) > 3 * len(q) + 20: ok[i] = False  # saiu estranho: fica o original
+        t = re.split(r"(?<=[^\d][.!?…])\s+(?=\S)", t)[0] if not re.search(r"[.!?…]\s+\S", q) else t  # cada pedaço é uma frase só: o resto é repetição
+        if t.endswith(".") and not q.endswith("."): t = t[:-1]
+        if not sane(q, t, names.get(jobs[i][0], ())): ok[i] = False; print("recusada:", q, "->", t)  # fica o original
         orig = parts[i][j][0]
         parts[i][j] = (orig[:len(orig) - len(orig.lstrip())] + t + orig[len(orig.rstrip()):], False)
     return ["".join(p for p, _ in x) if good else None for x, good in zip(parts, ok)]

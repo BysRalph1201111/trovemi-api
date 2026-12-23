@@ -17,24 +17,26 @@ const FEEDS = [
   ["pt", "JBox", "https://jbox.com.br/feed/", "anime", ["anime", "book", "movie"]],
   ["pt", "PublishNews", "https://www.publishnews.com.br/rss", "", ["book"]],
   ["pt", "Agência Brasil", "https://agenciabrasil.ebc.com.br/rss/cultura/feed.xml", "", ["book", "music", "movie"]],
-  ["en", "Anime Corner", "https://animecorner.me/feed/", "anime", ["anime", "book", "movie"]],
+  ["en", "Anime Corner", "https://animecorner.me/feed/", "anime", ["anime", "book"]],
   ["en", "Literary Hub", "https://lithub.com/feed/", "", ["book"]],
 ];
 // o perfil oficial fala de obras: fora crime, morte, política, processo, fofoca, aposta e promoção
 const SKIP = /\b(mort[eo]s?|morre\w*|assassin\w*|homic\w*|estupr\w*|abus\w*|ass[eé]di\w*|agred\w*|agress\w*|acusad\w*|pris[aã]o|pres[oa]|pol[ií]cia|process[oa]\w*|trump|lula|bolsonaro|elei[cç]\w*|guerra na|israel|gaza|r[uú]ssia|nude\w*|sex\w*|porn\w*|er[oó]tic\w*|aposta\w*|cassino|cupom|promo[cç]\w*|desconto\w*|oferta\w*|black friday|die[sd]?|dead at|death of|obituar\w*|killed|murder\w*|rape\w*|assault\w*|arrest\w*|accus\w*|alleg\w*|abuse\w*|predat\w*|lawsuit\w*|su(?:es|ed|ing)|court|police|charged|convicted|election\w*|palestin\w*|racis\w*|suicid\w*|deals?|discount\w*|sale|coupon|hentai|bet(?:ting)?|casino|layoffs?|demiss\w*)\b/i;
 // galeria, podcast e nota de atualização não são notícia
-const DULL = /screenshots?|cast \d|podcast|patch notes|\(version |wallpaper|quiz|wordle|crossword/i;
+// nem o que só interessa a um idioma (dublagem, legenda)
+const DULL = /em portugu[eê]s|dubla[dg]|legendad|english dub|simuldub|review|cr[ií]tica \||screenshots?|cast \d|podcast|patch notes|\(version |wallpaper|quiz|wordle|crossword/i;
 const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
 const plain = (s) => { for (let i = 0; i < 2; i++) s = s.replace(/&(#x?[\da-f]+|\w+);/gi, (m, c) => (c[0] === "#" ? String.fromCodePoint(/^#x/i.test(c) ? parseInt(c.slice(2), 16) : +c.slice(1)) : NAMED[c.toLowerCase()] ?? m)); return s.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim(); };
 const pick = (x, tag) => { const m = x.match(new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)</${tag}>`, "i")); return m ? m[1].replace(/^\s*<!\[CDATA\[|\]\]>\s*$/g, "") : ""; };
 
 // ---------------- nomes do nosso catálogo ----------------
-const artists = new Map(), books = new Map(); // nome -> obras com esse nome
+const nameIn = new Map(), artists = new Map(), books = new Map(); // nome -> obras com esse nome
 const add = (name, w, n) => { const k = norm(name || ""); if (k.length > 2) (books.get(k) || books.set(k, []).get(k)).push([w, n]); };
 for (const k of ["game", "movie", "tv", "anime", "animetv", "book", "music", "manga", "novel"]) {
   if (!existsSync(at(`./base/${k}.json`))) continue;
   for (const [id, b] of Object.entries(JSON.parse(readFileSync(at(`./base/${k}.json`), "utf8")))) {
     if (/^(music|book|novel)$/.test(k) && (k === "book" || b.n >= 10)) for (const a of String(b.by || "").split(", ")) if (norm(a).includes(" ") && norm(a).length > 7) artists.set(norm(a), k === "music" ? "music" : "book");
+    if (b.t) nameIn.set(id, [b.t, b.pt || ""]);
     if (!b.t || !b.c) continue;
     const w = { ...fromBase(k, id, b, 0), pt: b.pt || "" }, n = /^(tv|animetv)$/.test(k) ? (b.n || 0) / 3 : k === "book" ? 12 : b.n || 0;
     for (const t of new Set([b.t, b.pt])) add(t, w, n);
@@ -54,6 +56,7 @@ function workIn(title, types) {
     for (let j = Math.min(words.length, i + 9); j > i; j--) {
       if (/^\d+\W*$/.test(words[j] || "") && !/[:,–—|]$/.test(words[j - 1])) continue; // "The Witcher 3" não é o primeiro
       const k = norm(words.slice(i, j).join(" ").replace(/['’]s\b/g, "")), size = k.split(" ").length, inQuotes = quoted.includes(k);
+      if (/donghua|manhua/i.test(words[j] || "")) continue; // outra obra com nome parecido
       const hit = (books.get(k) || []).filter(([w, n]) => types.includes(w.type) && (inQuotes || (size > 2 && n >= 6) || (size === 2 && n >= 14 && k.length > 7) || (size === 1 && n >= 45 && k.length > 5 && (i > 0 || /[:|]$/.test(words[0]) || words[1] === "|"))))
         .sort((a, b) => types.indexOf(a[0].type) - types.indexOf(b[0].type) || b[1] - a[1]);
       if (hit.length) { best.push([k.length + (inQuotes ? 20 : 0) - (i && /:$/.test(words[i - 1]) ? 30 : 0), hit[0][0]]); break; }
@@ -90,7 +93,9 @@ const repeated = (x) => items.some((o) => now - Date.parse(o.at) < 4 * 864e5 && 
   || (o.title && x.title && [...words(x.title)].filter((w) => words(o.title).has(w)).length >= 3)));
 const score = (x) => (x.work ? 3 : 0) - (now - Date.parse(x.date)) / 864e5 - items.slice(0, 5).reduce((n, o) => n + (o.type === x.type ? 0.8 : 0) + (o.from === x.from ? 0.8 : 0) + (o.lang === x.lang ? 0.3 : 0), 0);
 // o lançamento do dia sai dos nossos próprios dados: é daqui que vêm jogos e músicas
-const born = (Array.isArray(rel) ? rel : rel.items || []).filter((w) => w.date === today && w.cover && !w.airing).map((w) => ({ id: id(w.source + w.sourceId), type: w.type, own: true, date: w.date, work: { type: w.type, title: w.title, ...(w.pt && { pt: w.pt }), ...(w.en && { en: w.en }), subtitle: w.subtitle || "", year: String(w.year || ""), cover: w.cover, source: w.source, sourceId: w.sourceId, link: w.link || "" } }));
+// sem nome em inglês garantido, um título brasileiro ("O Filme") não entra: ele vai para todos os idiomas
+const born = (Array.isArray(rel) ? rel : rel.items || []).map((w) => { const [en, pt] = nameIn.get(w.sourceId) || []; return { ...w, en: w.en || en, pt: w.pt || pt || (en && w.title !== en ? w.title : "") }; })
+  .filter((w) => w.date === today && w.cover && !w.airing && (w.en || !/\b(o|a|os|as|do|da|de|e|filme|temporada)\b/i.test(w.title))).map((w) => ({ id: id(w.source + w.sourceId), type: w.type, own: true, date: w.date, work: { type: w.type, title: w.title, ...(w.pt && { pt: w.pt }), ...(w.en && { en: w.en }), subtitle: w.subtitle || "", year: String(w.year || ""), cover: w.cover, source: w.source, sourceId: w.sourceId, link: w.link || "" } }));
 for (const [list, n] of [[born, 1], [found, 2]]) for (let k = 0; k < n && room > 0; k++) {
   const next = list.filter((x) => !seen.has(x.id) && !repeated(x)).sort((a, b) => score(b) - score(a))[0];
   if (next) publish(next);
