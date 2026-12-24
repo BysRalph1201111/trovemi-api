@@ -50,6 +50,30 @@ for (const bucket of ["game", "movie", "tv", "anime", "animetv", "book", "music"
   });
 }
 for (const [k, w] of all) { const d = texts.get(k); if (d) Object.assign(w, d.pt && { desc: d.pt }, d.en && { descEn: d.en }); }
+// livros escolhidos a dedo: a ficha e os textos são nossos, nos cinco idiomas, e valem mais que os das fontes
+const shelf = [];
+{
+  const file = new URL("./escolhidos.txt", import.meta.url), LANGS = ["pt", "en", "es", "fr", "de"];
+  let w = null;
+  for (const line of existsSync(file) ? readFileSync(file, "utf8").split(/\r?\n/) : []) {
+    if (!line.trim() || line[0] === "#") continue;
+    const at = line.indexOf("|"), head = line.slice(0, at);
+    if (LANGS.includes(head)) { const t = line.slice(at + 1); if (head === "pt") w.desc = t; else if (head === "en") w.descEn = t; else (w.more ||= {})[head] = t; continue; }
+    const [id, t, pt, y, c, by, g, o = ""] = line.split("|"), own = id.startsWith("trovemi:"), wiki = /^Q\d+$/.test(id);
+    const b = { t, pt, y, c: c ? `https://covers.openlibrary.org/b/id/${c}-M.jpg` : "", g: g.split(","), by, o: o.split(";").filter(Boolean) };
+    const made = fromBase(wiki ? "novel" : "book", wiki || own ? id.replace("trovemi:", "") : "/works/" + id, b, 30);
+    if (own) Object.assign(made, { source: "trovemi", link: "" });
+    const was = all.get(key(made));
+    w = Object.assign(was || made, { en: t, pt, year: y, by, subtitle: by, genres: b.g, checked: true, fame: Math.max(30, was?.fame || 0) }, b.c && { cover: b.c });
+    w.alias = [...new Set([...b.o, ...(was?.alias || [])])].slice(0, 14);
+    all.set(key(w), w);
+    if (!was) added.set(key(w), "2026-12-24");
+    shelf.push(w);
+  }
+  // a mesma obra com outro código (edição repetida nas fontes) sai da busca
+  const names = new Map(shelf.flatMap((w) => [w.en, w.pt].filter(Boolean).map((t) => [`${norm(t)}|${norm(w.by).split(" ").at(-1)}`, w])));
+  for (const [k, w] of all) if (w.type === "book" && !shelf.includes(w) && [w.en, w.pt].some((t) => t && names.has(`${norm(t)}|${norm(w.by || "").split(" ").at(-1)}`))) all.delete(k);
+}
 for (const r of read("lancamentos.json", { items: [] }).items) {
   const w = all.get(key(r)), text = r.desc ? { [r.lang === "pt" ? "desc" : "descEn"]: r.desc } : {};
   if (w) Object.assign(w, text, { date: r.airing ? "" : r.date });
@@ -95,7 +119,7 @@ const pub = (w) => {
     id: `${w.type}:${w.source}:${w.sourceId}`, type: w.type, kind: KIND[w.kind || kindOf(w)] || w.type,
     title: en || pt || w.title, titlePt: pt && pt !== (en || pt) ? pt : undefined, year: +w.year || undefined, releaseDate: w.date || undefined, by: w.by || undefined,
     genres: w.genres?.length ? w.genres : undefined, cover: w.cover || undefined,
-    description: w.desc || w.descEn ? { pt: w.desc || undefined, en: w.descEn || undefined } : undefined,
+    description: w.desc || w.descEn ? { pt: w.desc || undefined, en: w.descEn || undefined, ...w.more } : undefined,
     popularity: w.fame, addedAt: added.get(key(w)) || undefined, reviewed: w.checked || undefined, source: w.source, link: w.link || undefined,
   };
 };
@@ -115,7 +139,7 @@ for (const w of live) {
   const name = [w.en, w.pt, w.title, ...(w.alias || []), kindOf(w) === "Série" ? "" : w.by].join(" "), pack = packWork(w);
   for (const p of prefixes(name)) (boxes[p] ||= []).push(pack);
   for (const p of prefixes(name, 3)) if (p.length === 3) (third[p] ||= []).push(pack);
-  if (w.desc || w.descEn) (drawers[`${w.type}-${shardOf(key(w))}`] ||= {})[key(w)] = [w.desc || "", w.descEn || ""];
+  if (w.desc || w.descEn) (drawers[`${w.type}-${shardOf(key(w))}`] ||= {})[key(w)] = [w.desc || "", w.descEn || "", ...(w.more ? [w.more.es, w.more.fr, w.more.de] : [])];
 }
 const put = (p, d) => writeFileSync(at(`v1/search/${p}.json`), JSON.stringify(d));
 let files = 0, top = ["", 0];
@@ -134,4 +158,5 @@ index.releases = SITE + "api/lancamentos.json";
 writeFileSync(at("v1/index.json"), JSON.stringify(index, null, 1));
 console.log(Object.entries(index.collections).map(([k, c]) => `${k}: ${c.count} obras, ${c.withDescription} com descrição`).join("\n"));
 console.log("total:", live.length, "| busca:", files, "arquivos, o maior com", top[1], `obras (${top[0]})`, "| textos:", Object.keys(drawers).length, "arquivos");
+console.log("escolhidos:", shelf.length, "| com capa:", shelf.filter((w) => w.cover).length);
 console.log("edições:", Object.values(edits).reduce((n, m) => n + Object.keys(m).length, 0), "| capas nossas:", Object.keys(arts).length);

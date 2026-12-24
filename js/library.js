@@ -105,6 +105,9 @@ export async function ourFile(path) {
   }
   return null;
 }
+// quantas obras a base completa tem (o site só baixa um pedaço dela)
+let summary = null;
+export const baseInfo = () => (summary ||= ourFile("v1/index.json").catch(() => null).then((d) => { if (!d?.total) summary = null; return d?.total ? d : null; }));
 const boxes = new Map(), drawers = new Map();
 const once = (m, k, path) => { if (!m.has(k)) m.set(k, ourFile(path).catch(() => null).then((d) => { if (!d) setTimeout(() => m.delete(k), 60000); return d; })); return m.get(k); };
 async function inBox(n) {
@@ -118,7 +121,7 @@ async function inBox(n) {
 export async function ourText(it) {
   if (!it.sourceId) return null;
   const n = `${it.type}-${shardOf(idOf(it))}`, d = (await once(drawers, n, `v1/text/${n}.json`))?.[idOf(it)];
-  return d ? { pt: d[0], en: d[1] } : null;
+  return d ? { pt: d[0], en: d[1], es: d[2], fr: d[3], de: d[4] } : null;
 }
 // lançamentos do dia também aparecem na busca, antes mesmo de entrar na base
 let news = [];

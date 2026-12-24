@@ -1,0 +1,567 @@
+# Livros escolhidos a dedo, com ficha e texto nossos nos cinco idiomas. api.mjs junta isto à base.
+# código | título original ou em inglês | título em português | ano | capa (nº da Open Library) | autoria | gêneros | outros nomes (;)
+# Depois, uma linha por idioma: pt, en, es, fr, de. Código: OL…W (Open Library), Q… (Wikidata) ou trovemi:nome.
+OL20176407W|Anatomy of the State|Anatomia do Estado|1974|8823295|Murray N. Rothbard|politics,philosophy|A Anatomia do Estado;Anatomía del Estado
+pt|Ensaio curto em que Rothbard pergunta o que o Estado é de fato. Para ele, é a organização que vive de impostos e força, e o texto mostra como ela se mantém e cresce.
+en|A short essay in which Rothbard asks what the State really is. His answer: an organization that lives on taxation and force. He then shows how it survives and grows.
+es|Ensayo breve en el que Rothbard se pregunta qué es en realidad el Estado. Para él, una organización que vive de impuestos y fuerza, y muestra cómo se mantiene y crece.
+fr|Court essai où Rothbard se demande ce qu'est vraiment l'État. Pour lui, une organisation qui vit de l'impôt et de la force, dont il décrit la survie et la croissance.
+de|Kurzer Essay, in dem Rothbard fragt, was der Staat wirklich ist. Für ihn eine Organisation, die von Steuern und Gewalt lebt; er zeigt, wie sie sich hält und wächst.
+OL1839205W|The Ethics of Liberty|A Ética da Liberdade|1982|612390|Murray N. Rothbard|philosophy,politics|La ética de la libertad
+pt|Rothbard constrói uma teoria do direito a partir da propriedade sobre si mesmo. Daí tira respostas para contratos, crime, punição e para a legitimidade do próprio Estado.
+en|Rothbard builds a theory of law from self-ownership. From it he draws answers on contracts, crime, punishment and the legitimacy of the State itself.
+es|Rothbard construye una teoría del derecho a partir de la propiedad de uno mismo. De ahí saca respuestas sobre contratos, crimen, castigo y la legitimidad del propio Estado.
+fr|Rothbard bâtit une théorie du droit à partir de la propriété de soi. Il en tire des réponses sur les contrats, le crime, la peine et la légitimité même de l'État.
+de|Rothbard entwickelt eine Rechtstheorie aus dem Eigentum an sich selbst und leitet daraus Antworten zu Verträgen, Verbrechen, Strafe und zur Legitimität des Staates ab.
+OL1839210W|For a New Liberty|Por uma Nova Liberdade|1973|12953209|Murray N. Rothbard|politics,economics|O Manifesto Libertário;The Libertarian Manifesto
+pt|O manifesto libertário de Rothbard. Parte do princípio de não agressão e imagina como escolas, ruas, polícia e tribunais funcionariam sem o monopólio do governo.
+en|Rothbard's libertarian manifesto. It starts from the non-aggression principle and imagines how schools, streets, police and courts could work without a government monopoly.
+es|El manifiesto libertario de Rothbard. Parte del principio de no agresión e imagina cómo funcionarían escuelas, calles, policía y tribunales sin el monopolio del gobierno.
+fr|Le manifeste libertarien de Rothbard. À partir du principe de non-agression, il imagine écoles, rues, police et tribunaux sans monopole de l'État.
+de|Rothbards libertäres Manifest. Vom Nichtaggressionsprinzip ausgehend beschreibt er, wie Schulen, Straßen, Polizei und Gerichte ohne Staatsmonopol arbeiten könnten.
+OL1839211W|Man, Economy, and State|Indivíduo, Economia e Estado|1962|721410|Murray N. Rothbard|economics|Homem, Economia e Estado;O Homem, a Economia e o Estado
+pt|Tratado de economia que começa numa pessoa sozinha agindo e chega a trocas, preços, capital e moeda. É a obra mais completa de Rothbard na tradição de Mises.
+en|An economics treatise that starts with one person acting and builds up to exchange, prices, capital and money. Rothbard's most complete work in the tradition of Mises.
+es|Tratado de economía que empieza con una persona sola que actúa y llega al intercambio, los precios, el capital y el dinero. La obra más completa de Rothbard en la línea de Mises.
+fr|Traité d'économie qui part d'un individu qui agit et remonte jusqu'à l'échange, aux prix, au capital et à la monnaie. L'œuvre la plus complète de Rothbard dans la lignée de Mises.
+de|Ökonomisches Lehrwerk, das beim einzelnen handelnden Menschen beginnt und bis zu Tausch, Preisen, Kapital und Geld führt. Rothbards umfassendstes Werk in der Tradition von Mises.
+OL20132860W|What Has Government Done to Our Money?|O Que o Governo Fez com o Nosso Dinheiro?|1963|8784169|Murray N. Rothbard|economics,history|
+pt|Introdução curta à história da moeda. Explica como o dinheiro nasceu das trocas, como os governos assumiram o controle dele e por que isso, segundo Rothbard, gera inflação.
+en|A short introduction to the history of money: how it emerged from trade, how governments took control of it and why, in Rothbard's view, that leads to inflation.
+es|Introducción breve a la historia del dinero: cómo nació del intercambio, cómo los gobiernos tomaron su control y por qué, según Rothbard, eso genera inflación.
+fr|Brève introduction à l'histoire de la monnaie : comment elle est née des échanges, comment les États en ont pris le contrôle et pourquoi, selon Rothbard, cela crée l'inflation.
+de|Kurze Einführung in die Geschichte des Geldes: wie es aus dem Tausch entstand, wie Regierungen die Kontrolle übernahmen und warum das laut Rothbard zu Inflation führt.
+OL1839212W|America's Great Depression|A Grande Depressão Americana|1963|6897272|Murray N. Rothbard|economics,history|A Grande Depressão
+pt|Rothbard aplica a teoria austríaca dos ciclos à crise de 1929. Ele defende que a expansão do crédito criou a bolha e que as intervenções do governo Hoover alongaram a queda.
+en|Rothbard applies Austrian business cycle theory to the crash of 1929. He argues that credit expansion built the bubble and that Hoover's interventions prolonged the slump.
+es|Rothbard aplica la teoría austriaca del ciclo a la crisis de 1929. Sostiene que la expansión del crédito creó la burbuja y que las intervenciones de Hoover alargaron la caída.
+fr|Rothbard applique la théorie autrichienne des cycles à la crise de 1929. Selon lui, l'expansion du crédit a créé la bulle et les interventions de Hoover ont prolongé la chute.
+de|Rothbard wendet die österreichische Konjunkturtheorie auf die Krise von 1929 an: Kreditausweitung habe die Blase erzeugt, Hoovers Eingriffe hätten den Absturz verlängert.
+OL1839213W|Power and Market|Governo e Mercado|1970||Murray N. Rothbard|economics,politics|Poder e Mercado
+pt|Continuação de "Indivíduo, Economia e Estado". Classifica os tipos de intervenção do governo, de impostos a licenças, e examina o efeito de cada um sobre quem troca e produz.
+en|The sequel to "Man, Economy, and State". It sorts the kinds of government intervention, from taxes to licences, and examines how each one affects people who trade and produce.
+es|Continuación de "El hombre, la economía y el Estado". Clasifica las intervenciones del gobierno, de los impuestos a las licencias, y examina el efecto de cada una.
+fr|Suite de « Man, Economy, and State ». L'ouvrage classe les interventions de l'État, des impôts aux licences, et examine l'effet de chacune sur ceux qui échangent et produisent.
+de|Fortsetzung von „Man, Economy, and State“. Ordnet staatliche Eingriffe, von Steuern bis zu Lizenzen, und untersucht die Folgen für alle, die tauschen und produzieren.
+OL1839209W|Education: Free and Compulsory|Educação: Livre e Obrigatória|1971|721399|Murray N. Rothbard|politics,history|
+pt|Uma crítica ao ensino obrigatório. Rothbard conta como a escola estatal surgiu em vários países e defende a educação voltada a cada criança, escolhida pela família.
+en|A critique of compulsory schooling. Rothbard tells how state schools arose in several countries and argues for teaching suited to each child and chosen by the family.
+es|Una crítica a la enseñanza obligatoria. Rothbard cuenta cómo surgió la escuela estatal en varios países y defiende una educación adaptada a cada niño y elegida por la familia.
+fr|Une critique de l'école obligatoire. Rothbard raconte la naissance de l'école d'État dans plusieurs pays et défend un enseignement adapté à chaque enfant et choisi par la famille.
+de|Eine Kritik der Schulpflicht. Rothbard erzählt, wie staatliche Schulen in mehreren Ländern entstanden, und plädiert für Bildung, die zum Kind passt und von der Familie gewählt wird.
+OL1839204W|Egalitarianism as a Revolt Against Nature|Igualitarismo como uma Revolta Contra a Natureza|1974|721400|Murray N. Rothbard|politics,philosophy|
+pt|Coletânea de ensaios. O principal sustenta que as pessoas são diferentes por natureza e que forçar a igualdade de resultados exige cada vez mais poder.
+en|A collection of essays. The title piece argues that people differ by nature and that forcing equal outcomes demands ever more power.
+es|Colección de ensayos. El principal sostiene que las personas son distintas por naturaleza y que forzar la igualdad de resultados exige cada vez más poder.
+fr|Recueil d'essais. Le principal soutient que les êtres humains diffèrent par nature et qu'imposer l'égalité des résultats exige toujours plus de pouvoir.
+de|Essaysammlung. Der Titeltext argumentiert, dass Menschen von Natur aus verschieden sind und erzwungene Ergebnisgleichheit immer mehr Macht erfordert.
+OL1839190W|The Case Against the Fed||1994|721395|Murray N. Rothbard|economics,history|O Caso Contra o Fed
+pt|Rothbard conta como nasceu o banco central dos Estados Unidos e a quem ele serviu. Termina com uma proposta para acabar com o Fed e voltar ao ouro.
+en|Rothbard tells how the central bank of the United States came to be and whom it served. He ends with a proposal to abolish the Fed and return to gold.
+es|Rothbard cuenta cómo nació el banco central de Estados Unidos y a quién sirvió. Termina con una propuesta para cerrar la Fed y volver al oro.
+fr|Rothbard raconte la naissance de la banque centrale des États-Unis et qui elle a servi. Il conclut par une proposition : supprimer la Fed et revenir à l'or.
+de|Rothbard erzählt, wie die Zentralbank der USA entstand und wem sie diente. Am Ende steht der Vorschlag, die Fed abzuschaffen und zum Gold zurückzukehren.
+OL34894655W|The Mystery of Banking|O Mistério da Atividade Bancária|1983|13698291|Murray N. Rothbard|economics|
+pt|Explica passo a passo como os bancos criam dinheiro e de onde vem a inflação, com exemplos de balanço fáceis de seguir. Também critica as reservas fracionárias.
+en|A step-by-step account of how banks create money and where inflation comes from, with easy balance-sheet examples. It also criticizes fractional reserves.
+es|Explica paso a paso cómo los bancos crean dinero y de dónde viene la inflación, con ejemplos de balance fáciles de seguir. También critica la reserva fraccionaria.
+fr|Explique pas à pas comment les banques créent la monnaie et d'où vient l'inflation, avec des bilans simples à suivre. Critique aussi les réserves fractionnaires.
+de|Erklärt Schritt für Schritt, wie Banken Geld schaffen und woher Inflation kommt, mit leicht verständlichen Bilanzbeispielen. Kritisiert auch das Teilreservesystem.
+OL4316895W|Democracy: The God That Failed|Democracia, o Deus que Falhou|2001|13163602|Hans-Hermann Hoppe|politics,philosophy|Democracia: el dios que fracasó;Démocratie, le dieu qui a échoué;Demokratie. Der Gott, der keiner ist
+pt|Hoppe compara monarquia e democracia pelo incentivo de quem governa: dono cuida, inquilino gasta. No fim, rejeita as duas e propõe uma ordem natural sem Estado.
+en|Hoppe compares monarchy and democracy by the incentives of those in charge: an owner takes care, a tenant uses up. In the end he rejects both and proposes a natural order with no State.
+es|Hoppe compara monarquía y democracia por los incentivos de quien gobierna: el dueño cuida, el inquilino gasta. Al final rechaza ambas y propone un orden natural sin Estado.
+fr|Hoppe compare monarchie et démocratie selon les incitations des gouvernants : le propriétaire entretient, le locataire épuise. Il rejette les deux au profit d'un ordre naturel sans État.
+de|Hoppe vergleicht Monarchie und Demokratie nach den Anreizen der Regierenden: Der Eigentümer pflegt, der Mieter verbraucht. Am Ende verwirft er beide zugunsten einer natürlichen Ordnung ohne Staat.
+OL4316897W|A Theory of Socialism and Capitalism|Uma Teoria do Socialismo e do Capitalismo|1989|4771426|Hans-Hermann Hoppe|economics,politics|Uma Teoria sobre Socialismo e Capitalismo
+pt|Hoppe define socialismo e capitalismo pela forma como tratam a propriedade e compara seus vários tipos. É onde ele apresenta a ética da argumentação.
+en|Hoppe defines socialism and capitalism by how they treat property and compares their several forms. This is where he sets out his argumentation ethics.
+es|Hoppe define socialismo y capitalismo por cómo tratan la propiedad y compara sus distintas formas. Aquí expone su ética de la argumentación.
+fr|Hoppe définit socialisme et capitalisme par leur rapport à la propriété et compare leurs différentes formes. Il y expose son éthique de l'argumentation.
+de|Hoppe definiert Sozialismus und Kapitalismus über ihren Umgang mit Eigentum und vergleicht ihre Spielarten. Hier entwickelt er seine Argumentationsethik.
+OL4316888W|The Economics and Ethics of Private Property|A Economia e a Ética da Propriedade Privada|1993|8465341|Hans-Hermann Hoppe|economics,philosophy|
+pt|Ensaios sobre impostos, bens públicos, moeda e conhecimento. Juntos, defendem a propriedade privada por dois caminhos: o que funciona melhor e o que é justo.
+en|Essays on taxation, public goods, money and knowledge. Together they defend private property along two lines: what works better and what is just.
+es|Ensayos sobre impuestos, bienes públicos, dinero y conocimiento. Juntos defienden la propiedad privada por dos vías: lo que funciona mejor y lo que es justo.
+fr|Essais sur l'impôt, les biens publics, la monnaie et la connaissance. Ils défendent la propriété privée sur deux plans : ce qui fonctionne mieux et ce qui est juste.
+de|Essays über Steuern, öffentliche Güter, Geld und Erkenntnis. Zusammen verteidigen sie das Privateigentum auf zwei Wegen: was besser funktioniert und was gerecht ist.
+OL4316893W|The Myth of National Defense||2003|721414|Hans-Hermann Hoppe|politics,history|O Mito da Defesa Nacional
+pt|Coletânea organizada por Hoppe. Vários autores discutem se só o Estado pode garantir segurança e estudam milícias, corsários e defesa contratada.
+en|A collection edited by Hoppe. Several authors ask whether only the State can provide security and look at militias, privateers and defense by contract.
+es|Antología editada por Hoppe. Varios autores discuten si solo el Estado puede dar seguridad y estudian milicias, corsarios y defensa por contrato.
+fr|Recueil dirigé par Hoppe. Plusieurs auteurs se demandent si seul l'État peut assurer la sécurité et étudient milices, corsaires et défense sous contrat.
+de|Sammelband, herausgegeben von Hoppe. Mehrere Autoren fragen, ob nur der Staat Sicherheit bieten kann, und untersuchen Milizen, Freibeuter und vertragliche Verteidigung.
+OL4316896W|Economic Science and the Austrian Method|A Ciência Econômica e o Método Austríaco|1995|721397|Hans-Hermann Hoppe|economics,philosophy|
+pt|Livro curto sobre método. Hoppe explica por que, para Mises, as leis da economia se deduzem da ação humana e não dependem de testes estatísticos.
+en|A short book on method. Hoppe explains why, for Mises, economic laws are deduced from human action and do not depend on statistical testing.
+es|Libro breve sobre el método. Hoppe explica por qué, para Mises, las leyes económicas se deducen de la acción humana y no dependen de pruebas estadísticas.
+fr|Petit livre de méthode. Hoppe explique pourquoi, chez Mises, les lois économiques se déduisent de l'action humaine et ne dépendent pas de tests statistiques.
+de|Kurzes Buch zur Methode. Hoppe erklärt, warum ökonomische Gesetze bei Mises aus dem menschlichen Handeln abgeleitet werden und nicht von Statistik abhängen.
+OL34880647W|A Short History of Man: Progress and Decline|Uma Breve História do Homem: Progresso e Declínio|2015|13678082|Hans-Hermann Hoppe|history,economics|
+pt|Três ensaios que vão da origem da família e da propriedade à Revolução Industrial e ao Estado moderno, contados pela ótica de um economista austríaco.
+en|Three essays that run from the origin of family and property to the Industrial Revolution and the modern State, told from an Austrian economist's point of view.
+es|Tres ensayos que van del origen de la familia y la propiedad a la Revolución Industrial y el Estado moderno, desde la mirada de un economista austriaco.
+fr|Trois essais qui vont de l'origine de la famille et de la propriété à la révolution industrielle et à l'État moderne, vus par un économiste autrichien.
+de|Drei Essays vom Ursprung der Familie und des Eigentums bis zur Industriellen Revolution und zum modernen Staat, aus Sicht eines Ökonomen der Österreichischen Schule.
+OL45693233W|What Must Be Done|O Que Deve Ser Feito|2009|15234299|Hans-Hermann Hoppe|politics|
+pt|Palestra transformada em livreto. Depois de criticar o monopólio estatal da proteção, Hoppe sugere uma estratégia de mudança de baixo para cima, começando pelo local.
+en|A lecture turned into a booklet. After criticizing the State's monopoly on protection, Hoppe suggests a bottom-up strategy for change that starts locally.
+es|Conferencia convertida en librito. Tras criticar el monopolio estatal de la protección, Hoppe propone una estrategia de cambio de abajo arriba, empezando por lo local.
+fr|Une conférence devenue livret. Après avoir critiqué le monopole étatique de la protection, Hoppe propose une stratégie de changement par le bas, à partir du local.
+de|Ein Vortrag als Büchlein. Nach seiner Kritik am staatlichen Schutzmonopol schlägt Hoppe eine Strategie des Wandels von unten vor, die im Lokalen beginnt.
+OL16793165W|The Great Fiction||2012|7237301|Hans-Hermann Hoppe|politics,economics|A Grande Ficção
+pt|Reunião de artigos e entrevistas de Hoppe sobre Estado, propriedade, história e estratégia. O título vem de Bastiat, que chamou o Estado de grande ficção.
+en|A collection of Hoppe's articles and interviews on the State, property, history and strategy. The title comes from Bastiat, who called the State the great fiction.
+es|Selección de artículos y entrevistas de Hoppe sobre Estado, propiedad, historia y estrategia. El título viene de Bastiat, que llamó al Estado la gran ficción.
+fr|Recueil d'articles et d'entretiens de Hoppe sur l'État, la propriété, l'histoire et la stratégie. Le titre vient de Bastiat, pour qui l'État est la grande fiction.
+de|Sammlung von Hoppes Aufsätzen und Interviews über Staat, Eigentum, Geschichte und Strategie. Der Titel stammt von Bastiat, der den Staat die große Fiktion nannte.
+OL20574287W|Getting Libertarianism Right||2018|9216550|Hans-Hermann Hoppe|politics|
+pt|Reúne discursos de Hoppe sobre o que ele considera um libertarianismo realista, com foco em propriedade, imigração e descentralização. É um dos livros mais discutidos dele.
+en|Gathers Hoppe's speeches on what he sees as a realistic libertarianism, with a focus on property, immigration and decentralization. One of his most debated books.
+es|Reúne discursos de Hoppe sobre lo que él considera un libertarismo realista, centrado en propiedad, inmigración y descentralización. Uno de sus libros más debatidos.
+fr|Réunit des discours de Hoppe sur ce qu'il tient pour un libertarianisme réaliste, autour de la propriété, de l'immigration et de la décentralisation. Un de ses livres les plus débattus.
+de|Versammelt Reden Hoppes über einen aus seiner Sicht realistischen Libertarismus: Eigentum, Einwanderung, Dezentralisierung. Eines seiner umstrittensten Bücher.
+Q662732|Human Action|Ação Humana|1949||Ludwig von Mises|economics,philosophy|
+pt|O grande tratado de Mises. Parte da ideia de que as pessoas agem para melhorar sua situação e, daí, explica preços, moeda, crises e por que o planejamento central não consegue calcular.
+en|Mises's great treatise. It starts from the idea that people act to improve their situation and from there explains prices, money, crises and why central planning cannot calculate.
+es|El gran tratado de Mises. Parte de que las personas actúan para mejorar su situación y desde ahí explica precios, dinero, crisis y por qué la planificación central no puede calcular.
+fr|Le grand traité de Mises. Partant de l'idée que chacun agit pour améliorer son sort, il explique prix, monnaie, crises et l'impossibilité du calcul en planification centrale.
+de|Mises' großes Hauptwerk. Ausgehend davon, dass Menschen handeln, um ihre Lage zu verbessern, erklärt er Preise, Geld, Krisen und warum zentrale Planung nicht rechnen kann.
+OL26416225W|Economic Policy: Thoughts for Today and Tomorrow|As Seis Lições|1979|12370996|Ludwig von Mises|economics|Six Lessons;Seis lecciones
+pt|Seis palestras dadas em Buenos Aires em 1959, sobre capitalismo, socialismo, intervencionismo, inflação, investimento estrangeiro e ideias. É a porta de entrada mais simples para Mises.
+en|Six lectures given in Buenos Aires in 1959 on capitalism, socialism, interventionism, inflation, foreign investment and ideas. The easiest way into Mises.
+es|Seis conferencias dadas en Buenos Aires en 1959 sobre capitalismo, socialismo, intervencionismo, inflación, inversión extranjera e ideas. La entrada más sencilla a Mises.
+fr|Six conférences données à Buenos Aires en 1959 : capitalisme, socialisme, interventionnisme, inflation, investissement étranger et idées. La porte d'entrée la plus simple vers Mises.
+de|Sechs Vorträge aus Buenos Aires, 1959, über Kapitalismus, Sozialismus, Interventionismus, Inflation, Auslandsinvestitionen und Ideen. Der einfachste Einstieg in Mises.
+OL782866W|Bureaucracy|Burocracia|1944|4779046|Ludwig von Mises|economics,politics|
+pt|Mises separa dois modos de administrar: pelo lucro, com preços para guiar, e por regras, como faz o governo. O livro explica por que um não pode ser gerido como o outro.
+en|Mises separates two ways of managing: by profit, with prices as a guide, and by rules, as governments do. The book explains why one cannot be run like the other.
+es|Mises separa dos modos de administrar: por beneficio, con precios como guía, y por reglas, como hace el gobierno. Explica por qué uno no puede gestionarse como el otro.
+fr|Mises distingue deux façons de gérer : par le profit, guidé par les prix, et par les règles, comme l'administration. Il montre pourquoi l'une ne peut être conduite comme l'autre.
+de|Mises unterscheidet zwei Arten der Führung: nach Gewinn, mit Preisen als Kompass, und nach Regeln, wie in Behörden. Er zeigt, warum sich das eine nicht wie das andere leiten lässt.
+OL782864W|Socialism|Socialismo|1922|4399231|Ludwig von Mises|economics,politics|Die Gemeinwirtschaft;Socialism: An Economic and Sociological Analysis
+pt|Análise ampla do socialismo como sistema econômico e social. O ponto central: sem preços de mercado para os meios de produção, não há como calcular o que vale a pena produzir.
+en|A broad analysis of socialism as an economic and social system. Its central point: without market prices for the means of production, there is no way to calculate what is worth producing.
+es|Análisis amplio del socialismo como sistema económico y social. La idea central: sin precios de mercado para los medios de producción, no hay forma de calcular qué conviene producir.
+fr|Vaste analyse du socialisme comme système économique et social. Thèse centrale : sans prix de marché pour les moyens de production, impossible de calculer ce qu'il vaut la peine de produire.
+de|Umfassende Analyse des Sozialismus als Wirtschafts- und Gesellschaftssystem. Kernthese: Ohne Marktpreise für Produktionsmittel lässt sich nicht berechnen, was sich zu produzieren lohnt.
+OL782865W|Theory and History|Teoria e História|1957||Ludwig von Mises|philosophy,history,economics|
+pt|Mises discute o que a história pode ou não provar. Critica o determinismo de Marx e separa o estudo de fatos únicos das leis gerais da economia.
+en|Mises discusses what history can and cannot prove. He criticizes Marx's determinism and separates the study of unique events from the general laws of economics.
+es|Mises discute qué puede probar la historia y qué no. Critica el determinismo de Marx y separa el estudio de hechos únicos de las leyes generales de la economía.
+fr|Mises examine ce que l'histoire peut prouver ou non. Il critique le déterminisme de Marx et sépare l'étude des faits uniques des lois générales de l'économie.
+de|Mises fragt, was Geschichte beweisen kann und was nicht. Er kritisiert den Determinismus von Marx und trennt einmalige Ereignisse von allgemeinen Gesetzen der Ökonomie.
+OL782863W|The Anti-Capitalistic Mentality|A Mentalidade Anticapitalista|1956|9962770|Ludwig von Mises|economics,politics|
+pt|Por que tanta gente rejeita o sistema que a enriqueceu? Mises procura a resposta na inveja, no ressentimento e no papel dos intelectuais e artistas.
+en|Why do so many people reject the system that made them richer? Mises looks for the answer in envy, resentment and the role of intellectuals and artists.
+es|¿Por qué tanta gente rechaza el sistema que la enriqueció? Mises busca la respuesta en la envidia, el resentimiento y el papel de intelectuales y artistas.
+fr|Pourquoi tant de gens rejettent-ils le système qui les a enrichis ? Mises cherche la réponse dans l'envie, le ressentiment et le rôle des intellectuels et des artistes.
+de|Warum lehnen so viele das System ab, das sie reicher gemacht hat? Mises sucht die Antwort in Neid, Ressentiment und der Rolle von Intellektuellen und Künstlern.
+OL782862W|The Theory of Money and Credit|A Teoria da Moeda e do Crédito|1912|4400592|Ludwig von Mises|economics|Theorie des Geldes und der Umlaufsmittel
+pt|Primeira grande obra de Mises. Aplica a teoria do valor à moeda e lança a base da explicação austríaca para os ciclos de euforia e crise.
+en|Mises's first major work. It applies value theory to money and lays the groundwork for the Austrian explanation of boom and bust.
+es|Primera gran obra de Mises. Aplica la teoría del valor al dinero y sienta la base de la explicación austriaca de los ciclos de auge y crisis.
+fr|Premier grand ouvrage de Mises. Il applique la théorie de la valeur à la monnaie et pose les bases de l'explication autrichienne des cycles d'essor et de crise.
+de|Mises' erstes großes Werk. Es wendet die Werttheorie auf das Geld an und legt den Grund für die österreichische Erklärung von Boom und Krise.
+OL782858W|Liberalism|Liberalismo|1927|4262040|Ludwig von Mises|politics,economics|Liberalismus;Liberalism: The Classical Tradition
+pt|Resumo claro do liberalismo clássico: propriedade, paz, tolerância e governo limitado. Mises escreveu para o público geral, num momento em que essas ideias perdiam espaço na Europa.
+en|A clear summary of classical liberalism: property, peace, tolerance and limited government. Mises wrote it for general readers as those ideas were losing ground in Europe.
+es|Resumen claro del liberalismo clásico: propiedad, paz, tolerancia y gobierno limitado. Mises lo escribió para el público general cuando esas ideas perdían terreno en Europa.
+fr|Résumé clair du libéralisme classique : propriété, paix, tolérance et gouvernement limité. Mises l'écrit pour le grand public au moment où ces idées reculent en Europe.
+de|Klare Zusammenfassung des klassischen Liberalismus: Eigentum, Frieden, Toleranz und begrenzter Staat. Mises schrieb für ein breites Publikum, als diese Ideen in Europa an Boden verloren.
+OL782859W|Omnipotent Government|Governo Onipotente|1944|8784268|Ludwig von Mises|politics,history|
+pt|Escrito durante a guerra por um autor que fugiu do nazismo. Mises liga a ascensão de Hitler ao culto do Estado e ao nacionalismo econômico, e não só ao caráter alemão.
+en|Written during the war by an author who had fled Nazism. Mises ties Hitler's rise to the worship of the State and economic nationalism, not to German character alone.
+es|Escrito durante la guerra por un autor que huyó del nazismo. Mises relaciona el ascenso de Hitler con el culto al Estado y el nacionalismo económico, no solo con el carácter alemán.
+fr|Écrit pendant la guerre par un auteur qui avait fui le nazisme. Mises relie l'ascension d'Hitler au culte de l'État et au nationalisme économique, et pas au seul caractère allemand.
+de|Im Krieg geschrieben von einem Autor, der vor dem Nationalsozialismus geflohen war. Mises führt Hitlers Aufstieg auf Staatsverehrung und Wirtschaftsnationalismus zurück, nicht bloß auf den deutschen Charakter.
+OL782849W|Planned Chaos|Caos Planejado|1947|9625260|Ludwig von Mises|politics,economics|
+pt|Texto breve sobre as ideologias que marcaram o século XX. Mises mostra o que socialismo, fascismo e intervencionismo têm em comum: a troca do mercado pela ordem do governo.
+en|A brief text on the ideologies that marked the twentieth century. Mises shows what socialism, fascism and interventionism share: swapping the market for government orders.
+es|Texto breve sobre las ideologías que marcaron el siglo XX. Mises muestra lo que comparten socialismo, fascismo e intervencionismo: cambiar el mercado por la orden del gobierno.
+fr|Texte bref sur les idéologies du XXe siècle. Mises montre ce que partagent socialisme, fascisme et interventionnisme : remplacer le marché par les ordres de l'État.
+de|Kurzer Text über die Ideologien des 20. Jahrhunderts. Mises zeigt, was Sozialismus, Faschismus und Interventionismus gemeinsam haben: Befehl statt Markt.
+OL1165001W|The Road to Serfdom|O Caminho da Servidão|1944|6991871|F. A. Hayek|politics,economics|Camino de servidumbre;La Route de la servitude;Der Weg zur Knechtschaft
+pt|Hayek alerta que entregar a economia a um plano central acaba concentrando poder e tirando liberdades, mesmo quando a intenção é boa. Virou best-seller logo após o lançamento.
+en|Hayek warns that handing the economy to a central plan ends up concentrating power and removing freedoms, even when intentions are good. It became a bestseller soon after release.
+es|Hayek advierte que entregar la economía a un plan central termina concentrando poder y quitando libertades, aun con buenas intenciones. Fue un éxito de ventas tras su publicación.
+fr|Hayek avertit que confier l'économie à un plan central finit par concentrer le pouvoir et réduire les libertés, même avec de bonnes intentions. Un succès de librairie dès sa sortie.
+de|Hayek warnt: Wer die Wirtschaft einem zentralen Plan überlässt, bündelt Macht und verliert Freiheiten, selbst bei guter Absicht. Das Buch wurde rasch zum Bestseller.
+OL8099747W|The Fatal Conceit|A Arrogância Fatal|1988|141233|F. A. Hayek|economics,philosophy|Os Erros Fatais do Socialismo;La fatal arrogancia;La Présomption fatale
+pt|Último livro de Hayek. A arrogância do título é achar que alguém pode redesenhar a sociedade pela razão, quando moral, mercado e linguagem cresceram sem projeto.
+en|Hayek's last book. The conceit in the title is believing that anyone can redesign society by reason, when morals, markets and language grew without a blueprint.
+es|Último libro de Hayek. La arrogancia del título es creer que alguien puede rediseñar la sociedad con la razón, cuando moral, mercado y lenguaje crecieron sin plan.
+fr|Dernier livre de Hayek. La présomption du titre, c'est croire qu'on peut redessiner la société par la raison, alors que morale, marché et langage ont grandi sans plan.
+de|Hayeks letztes Buch. Die Anmaßung im Titel ist der Glaube, man könne die Gesellschaft am Reißbrett neu entwerfen, obwohl Moral, Markt und Sprache ohne Plan wuchsen.
+OL1164993W|Law, Legislation and Liberty|Direito, Legislação e Liberdade|1973|8685739|F. A. Hayek|politics,philosophy|
+pt|Obra em três volumes. Hayek distingue o direito que surge do costume da lei criada por decreto, critica a ideia de justiça social e propõe um novo desenho de constituição.
+en|A work in three volumes. Hayek separates law that grows from custom from legislation made by decree, criticizes the idea of social justice and proposes a new constitutional design.
+es|Obra en tres volúmenes. Hayek distingue el derecho que nace de la costumbre de la ley hecha por decreto, critica la idea de justicia social y propone un nuevo diseño constitucional.
+fr|Œuvre en trois volumes. Hayek distingue le droit issu de la coutume de la loi décrétée, critique l'idée de justice sociale et propose un nouveau modèle de constitution.
+de|Werk in drei Bänden. Hayek trennt gewachsenes Recht von verordneter Gesetzgebung, kritisiert die Idee sozialer Gerechtigkeit und schlägt eine neue Verfassungsordnung vor.
+OL1164980W|Denationalisation of Money|Desestatização do Dinheiro|1976|2340995|F. A. Hayek|economics|A Desnacionalização do Dinheiro;La desnacionalización del dinero;Entnationalisierung des Geldes
+pt|E se qualquer empresa pudesse emitir moeda? Hayek propõe acabar com o monopólio do governo e deixar as moedas competirem. Hoje é muito lembrado em debates sobre criptomoedas.
+en|What if any company could issue money? Hayek proposes ending the government monopoly and letting currencies compete. Often cited today in debates about cryptocurrencies.
+es|¿Y si cualquier empresa pudiera emitir dinero? Hayek propone acabar con el monopolio del gobierno y dejar que las monedas compitan. Hoy se cita mucho al hablar de criptomonedas.
+fr|Et si toute entreprise pouvait émettre de la monnaie ? Hayek propose de mettre fin au monopole d'État et de laisser les monnaies se concurrencer. Souvent cité à propos des cryptomonnaies.
+de|Und wenn jede Firma Geld ausgeben dürfte? Hayek will das staatliche Monopol beenden und Währungen konkurrieren lassen. Heute oft in Debatten über Kryptowährungen zitiert.
+Q3108155|The Constitution of Liberty|Os Fundamentos da Liberdade|1960||F. A. Hayek|politics,philosophy|
+pt|Hayek define liberdade como não estar sujeito à vontade arbitrária de outro. Com isso, examina o Estado de direito, os impostos, a educação e a previdência.
+en|Hayek defines freedom as not being subject to another's arbitrary will. With that in hand he examines the rule of law, taxation, education and social insurance.
+es|Hayek define la libertad como no estar sujeto a la voluntad arbitraria de otro. Con esa idea examina el Estado de derecho, los impuestos, la educación y la seguridad social.
+fr|Hayek définit la liberté comme le fait de ne pas subir la volonté arbitraire d'autrui. Il examine ainsi l'État de droit, l'impôt, l'éducation et l'assurance sociale.
+de|Hayek versteht Freiheit als Unabhängigkeit vom willkürlichen Willen anderer. Davon ausgehend prüft er Rechtsstaat, Steuern, Bildung und Sozialversicherung.
+Q2405233|The Law|A Lei|1850||Frédéric Bastiat|politics,philosophy,classic|La Loi;La ley;Das Gesetz
+pt|Panfleto escrito pouco antes da morte do autor. Para Bastiat, a lei existe para proteger vida, liberdade e propriedade, e vira espoliação legal quando tira de uns para dar a outros.
+en|A pamphlet written shortly before the author's death. For Bastiat, law exists to protect life, liberty and property, and becomes legal plunder when it takes from some to give to others.
+es|Panfleto escrito poco antes de la muerte del autor. Para Bastiat, la ley existe para proteger vida, libertad y propiedad, y se vuelve despojo legal cuando quita a unos para dar a otros.
+fr|Pamphlet écrit peu avant la mort de l'auteur. Pour Bastiat, la loi doit protéger la vie, la liberté et la propriété ; elle devient spoliation légale quand elle prend aux uns pour donner aux autres.
+de|Streitschrift, kurz vor dem Tod des Autors verfasst. Für Bastiat soll das Gesetz Leben, Freiheit und Eigentum schützen; nimmt es den einen, um anderen zu geben, wird es zum legalen Raub.
+OL2028265W|Economic Sophisms|Sofismas Econômicos|1845|9236960|Frédéric Bastiat|economics,classic,comedy|Sophismes économiques;Petição dos Fabricantes de Velas
+pt|Textos curtos e cheios de humor contra o protecionismo. O mais famoso é a petição dos fabricantes de velas, que pedem ao governo proteção contra um concorrente desleal: o Sol.
+en|Short, witty pieces against protectionism. The most famous is the candlemakers' petition, asking the government for protection from an unfair competitor: the Sun.
+es|Textos cortos y llenos de humor contra el proteccionismo. El más famoso es la petición de los fabricantes de velas, que piden protección frente a un competidor desleal: el Sol.
+fr|Textes courts et pleins d'humour contre le protectionnisme. Le plus célèbre est la pétition des fabricants de chandelles, qui réclament une protection contre un rival déloyal : le Soleil.
+de|Kurze, witzige Texte gegen den Protektionismus. Am bekanntesten ist die Petition der Kerzenmacher, die Schutz vor einem unfairen Konkurrenten verlangen: der Sonne.
+OL541970W|Economics in One Lesson|Economia numa Única Lição|1946|4437768|Henry Hazlitt|economics|Economia em Uma Única Lição;La economía en una lección
+pt|A lição é uma só: olhar os efeitos de uma política sobre todos e no longo prazo, não só sobre um grupo e agora. Hazlitt a aplica a tarifas, salários, aluguéis e obras públicas.
+en|There is only one lesson: look at a policy's effects on everyone and over time, not just on one group today. Hazlitt applies it to tariffs, wages, rents and public works.
+es|La lección es una sola: mirar los efectos de una política sobre todos y a largo plazo, no solo sobre un grupo y ahora. Hazlitt la aplica a aranceles, salarios, alquileres y obras públicas.
+fr|Une seule leçon : regarder les effets d'une politique sur tous et dans la durée, pas seulement sur un groupe aujourd'hui. Hazlitt l'applique aux tarifs, salaires, loyers et travaux publics.
+de|Es gibt nur eine Lektion: die Folgen einer Politik für alle und auf Dauer betrachten, nicht nur für eine Gruppe heute. Hazlitt wendet sie auf Zölle, Löhne, Mieten und öffentliche Bauten an.
+Q581535|Free to Choose|Livre para Escolher|1980||Milton Friedman|economics,politics|Libertad de elegir
+pt|Escrito por Milton e Rose Friedman junto com uma série de TV. Defende o mercado livre com exemplos do dia a dia e propõe ideias como o vale-educação.
+en|Written by Milton and Rose Friedman alongside a TV series. It defends free markets with everyday examples and proposes ideas such as school vouchers.
+es|Escrito por Milton y Rose Friedman junto con una serie de TV. Defiende el mercado libre con ejemplos cotidianos y propone ideas como el cheque escolar.
+fr|Écrit par Milton et Rose Friedman en parallèle d'une série télévisée. Il défend le marché libre avec des exemples du quotidien et propose, entre autres, le chèque éducation.
+de|Von Milton und Rose Friedman parallel zu einer Fernsehserie geschrieben. Verteidigt freie Märkte mit Alltagsbeispielen und schlägt etwa Bildungsgutscheine vor.
+Q2631183|Capitalism and Freedom|Capitalismo e Liberdade|1962||Milton Friedman|economics,politics|
+pt|Friedman sustenta que liberdade política depende de liberdade econômica. O livro traz propostas que marcaram época, como o imposto de renda negativo e o câmbio flutuante.
+en|Friedman argues that political freedom depends on economic freedom. The book contains proposals that left their mark, such as the negative income tax and floating exchange rates.
+es|Friedman sostiene que la libertad política depende de la libertad económica. Incluye propuestas que marcaron época, como el impuesto negativo sobre la renta y el tipo de cambio flotante.
+fr|Friedman soutient que la liberté politique dépend de la liberté économique. On y trouve des propositions marquantes, comme l'impôt négatif sur le revenu et les changes flottants.
+de|Friedman argumentiert, dass politische Freiheit von wirtschaftlicher abhängt. Enthält prägende Vorschläge wie die negative Einkommensteuer und flexible Wechselkurse.
+Q786997|The Machinery of Freedom|As Engrenagens da Liberdade|1973||David D. Friedman|politics,economics|La maquinaria de la libertad;Das Räderwerk der Freiheit
+pt|David Friedman, filho de Milton, defende o anarcocapitalismo pelos resultados, e não por direitos naturais. Descreve como polícia, leis e tribunais poderiam ser oferecidos no mercado.
+en|David Friedman, Milton's son, defends anarcho-capitalism by its results, not by natural rights. He describes how police, laws and courts could be supplied on the market.
+es|David Friedman, hijo de Milton, defiende el anarcocapitalismo por sus resultados y no por derechos naturales. Describe cómo policía, leyes y tribunales podrían ofrecerse en el mercado.
+fr|David Friedman, fils de Milton, défend l'anarcho-capitalisme par ses résultats, et non par les droits naturels. Il décrit une police, des lois et des tribunaux fournis par le marché.
+de|David Friedman, Miltons Sohn, begründet den Anarchokapitalismus mit seinen Ergebnissen, nicht mit Naturrecht. Er beschreibt Polizei, Recht und Gerichte als Leistungen des Marktes.
+OL20294576W|No Treason: The Constitution of No Authority|Sem Traição|1867|8953303|Lysander Spooner|politics,philosophy,classic|No Treason;Sin traición
+pt|Spooner, abolicionista e jurista, pergunta quem de fato assinou a Constituição. Se ninguém vivo consentiu, conclui ele, ela não obriga ninguém.
+en|Spooner, an abolitionist and lawyer, asks who actually signed the Constitution. If no one alive ever consented, he concludes, it binds no one.
+es|Spooner, abolicionista y jurista, pregunta quién firmó de verdad la Constitución. Si nadie vivo dio su consentimiento, concluye, no obliga a nadie.
+fr|Spooner, abolitionniste et juriste, demande qui a réellement signé la Constitution. Si aucun vivant n'y a consenti, conclut-il, elle n'engage personne.
+de|Spooner, Abolitionist und Jurist, fragt, wer die Verfassung eigentlich unterschrieben hat. Wenn kein Lebender zugestimmt hat, folgert er, bindet sie niemanden.
+OL1097849W|Vices Are Not Crimes|Vícios Não São Crimes|1875|1804230|Lysander Spooner|politics,philosophy,classic|
+pt|Vício é o erro que a pessoa comete contra si; crime é o dano feito a outro. Com essa distinção, Spooner critica leis que punem jogo, bebida e outros hábitos.
+en|A vice is a wrong done to oneself; a crime is harm done to another. With that distinction Spooner criticizes laws that punish gambling, drinking and other habits.
+es|Vicio es el error que uno comete contra sí mismo; crimen, el daño hecho a otro. Con esa distinción, Spooner critica las leyes que castigan el juego, la bebida y otros hábitos.
+fr|Le vice est un tort fait à soi-même ; le crime, un tort fait à autrui. Avec cette distinction, Spooner critique les lois qui punissent le jeu, l'alcool et d'autres habitudes.
+de|Ein Laster schadet einem selbst, ein Verbrechen schadet anderen. Mit dieser Unterscheidung kritisiert Spooner Gesetze gegen Glücksspiel, Alkohol und andere Gewohnheiten.
+OL731728W|Capitalism: The Unknown Ideal|Capitalismo: O Ideal Desconhecido|1966|4635924|Ayn Rand|economics,philosophy|
+pt|Ensaios de Ayn Rand e colaboradores, entre eles Alan Greenspan. Defendem o capitalismo como sistema moral, baseado em direitos individuais, e não só por ser eficiente.
+en|Essays by Ayn Rand and contributors, Alan Greenspan among them. They defend capitalism as a moral system based on individual rights, not merely an efficient one.
+es|Ensayos de Ayn Rand y colaboradores, entre ellos Alan Greenspan. Defienden el capitalismo como sistema moral basado en derechos individuales, y no solo por eficiente.
+fr|Essais d'Ayn Rand et de ses collaborateurs, dont Alan Greenspan. Ils défendent le capitalisme comme système moral fondé sur les droits individuels, et pas seulement comme système efficace.
+de|Essays von Ayn Rand und Mitautoren, darunter Alan Greenspan. Sie verteidigen den Kapitalismus als moralisches System der Individualrechte, nicht bloß als effizientes.
+Q2658238|The Virtue of Selfishness|A Virtude do Egoísmo|1964||Ayn Rand|philosophy|La virtud del egoísmo;La Vertu d'égoïsme
+pt|Reunião de ensaios sobre a ética de Ayn Rand. Ela defende que cada pessoa é um fim em si mesma e que buscar o próprio interesse racional não exige sacrificar ninguém.
+en|A collection of essays on Ayn Rand's ethics. She holds that each person is an end in themselves and that rational self-interest requires sacrificing no one.
+es|Colección de ensayos sobre la ética de Ayn Rand. Sostiene que cada persona es un fin en sí misma y que buscar el propio interés racional no exige sacrificar a nadie.
+fr|Recueil d'essais sur l'éthique d'Ayn Rand. Chaque personne y est une fin en soi, et poursuivre son intérêt rationnel n'exige de sacrifier personne.
+de|Essays zur Ethik Ayn Rands. Jeder Mensch ist demnach Selbstzweck, und das eigene vernünftige Interesse zu verfolgen verlangt kein Opfer von anderen.
+OL731644W|Atlas Shrugged|A Revolta de Atlas|1957|362277|Ayn Rand|philosophy,drama,dystopia|La rebelión de Atlas;Quem é John Galt?
+pt|Num Estados Unidos cada vez mais controlado pelo governo, inventores e empresários começam a sumir. A executiva Dagny Taggart tenta salvar sua ferrovia e descobrir quem é John Galt.
+en|In a United States ever more controlled by the government, inventors and industrialists begin to vanish. Executive Dagny Taggart tries to save her railroad and find out who John Galt is.
+es|En unos Estados Unidos cada vez más controlados por el gobierno, inventores y empresarios empiezan a desaparecer. Dagny Taggart intenta salvar su ferrocarril y saber quién es John Galt.
+fr|Dans des États-Unis de plus en plus dirigés par l'État, inventeurs et industriels disparaissent. Dagny Taggart tente de sauver son chemin de fer et de découvrir qui est John Galt.
+de|In immer stärker staatlich gelenkten USA verschwinden Erfinder und Unternehmer. Managerin Dagny Taggart will ihre Eisenbahn retten und herausfinden, wer John Galt ist.
+OL731663W|The Fountainhead|A Nascente|1943|6767765|Ayn Rand|philosophy,drama|El manantial;La Source vive;Der ewige Quell
+pt|Howard Roark, um arquiteto que não aceita copiar o passado, prefere quebrar pedra a abrir mão dos próprios projetos. O romance opõe quem cria a quem vive da aprovação dos outros.
+en|Howard Roark, an architect who refuses to copy the past, would rather cut stone than give up his designs. The novel sets those who create against those who live on others' approval.
+es|Howard Roark, un arquitecto que se niega a copiar el pasado, prefiere picar piedra antes que ceder sus diseños. La novela enfrenta a quien crea con quien vive de la aprobación ajena.
+fr|Howard Roark, architecte qui refuse de copier le passé, préfère tailler la pierre que renoncer à ses plans. Le roman oppose ceux qui créent à ceux qui vivent de l'approbation des autres.
+de|Howard Roark, ein Architekt, der die Vergangenheit nicht kopieren will, haut lieber Steine, als seine Entwürfe aufzugeben. Der Roman stellt Schaffende gegen die, die von Zustimmung leben.
+OL731737W|Anthem|Cântico|1938|802982|Ayn Rand|dystopia,philosophy|Himno;Hymne
+pt|Novela curta num futuro em que a palavra "eu" foi esquecida e todos dizem "nós". Um varredor de ruas curioso redescobre a eletricidade e, com ela, a si mesmo.
+en|A novella set in a future where the word "I" has been forgotten and everyone says "we". A curious street sweeper rediscovers electricity and, with it, himself.
+es|Novela corta en un futuro donde la palabra "yo" se ha olvidado y todos dicen "nosotros". Un barrendero curioso redescubre la electricidad y, con ella, a sí mismo.
+fr|Court roman dans un futur où le mot « je » a été oublié et où tous disent « nous ». Un balayeur curieux redécouvre l'électricité et, avec elle, lui-même.
+de|Novelle aus einer Zukunft, in der das Wort „ich“ vergessen ist und alle „wir“ sagen. Ein neugieriger Straßenfeger entdeckt die Elektrizität neu und damit sich selbst.
+OL3336954W|Anarchy, State, and Utopia|Anarquia, Estado e Utopia|1974|298918|Robert Nozick|philosophy,politics|Anarquía, Estado y utopía;Anarchie, État et utopie;Anarchie, Staat, Utopia
+pt|Resposta de Nozick a John Rawls. Ele argumenta que um Estado mínimo, só para proteção, pode surgir sem violar direitos, mas que nada além disso se justifica.
+en|Nozick's answer to John Rawls. He argues that a minimal State, for protection only, can arise without violating rights, but that nothing beyond it is justified.
+es|Respuesta de Nozick a John Rawls. Sostiene que un Estado mínimo, solo de protección, puede surgir sin violar derechos, pero que nada más allá se justifica.
+fr|La réponse de Nozick à John Rawls. Un État minimal, limité à la protection, peut naître sans violer de droits, mais rien au-delà ne se justifie.
+de|Nozicks Antwort auf John Rawls. Ein Minimalstaat, nur zum Schutz, kann ohne Rechtsverletzung entstehen; alles darüber hinaus sei nicht zu rechtfertigen.
+OL20802284W|Money, Bank Credit, and Economic Cycles|Moeda, Crédito Bancário e Ciclos Econômicos|1998|10099743|Jesús Huerta de Soto|economics,history|Dinero, crédito bancario y ciclos económicos
+pt|Do direito romano aos bancos centrais, Huerta de Soto estuda o depósito bancário e culpa as reservas fracionárias pelas crises. Propõe reserva de 100% e moeda livre.
+en|From Roman law to central banks, Huerta de Soto studies the bank deposit and blames fractional reserves for crises. He proposes full reserves and free money.
+es|Del derecho romano a los bancos centrales, Huerta de Soto estudia el depósito bancario y culpa a la reserva fraccionaria de las crisis. Propone un coeficiente del 100 % y dinero libre.
+fr|Du droit romain aux banques centrales, Huerta de Soto étudie le dépôt bancaire et attribue les crises aux réserves fractionnaires. Il propose des réserves à 100 % et une monnaie libre.
+de|Vom römischen Recht bis zu den Zentralbanken untersucht Huerta de Soto die Bankeinlage und macht das Teilreservesystem für Krisen verantwortlich. Sein Vorschlag: volle Deckung und freies Geld.
+OL35172509W|The Austrian School: Market Order and Entrepreneurial Creativity|A Escola Austríaca|2000|14179583|Jesús Huerta de Soto|economics,history|La Escuela Austríaca: mercado y creatividad empresarial
+pt|Introdução à Escola Austríaca, de Menger a Hayek. Mostra o que a separa da economia tradicional e dá destaque aos escolásticos espanhóis como precursores.
+en|An introduction to the Austrian School, from Menger to Hayek. It shows what sets it apart from mainstream economics and highlights the Spanish scholastics as forerunners.
+es|Introducción a la Escuela Austriaca, de Menger a Hayek. Muestra qué la separa de la economía convencional y destaca a los escolásticos españoles como precursores.
+fr|Introduction à l'école autrichienne, de Menger à Hayek. Elle montre ce qui la distingue de l'économie dominante et met en avant les scolastiques espagnols comme précurseurs.
+de|Einführung in die Österreichische Schule von Menger bis Hayek. Zeigt, was sie von der gängigen Ökonomie trennt, und würdigt die spanischen Scholastiker als Vorläufer.
+OL34872426W|Socialism, Economic Calculation and Entrepreneurship|Socialismo, Cálculo Econômico e Função Empresarial|1992|14111209|Jesús Huerta de Soto|economics|Socialismo, cálculo económico y función empresarial
+pt|Reconstrói o debate do século XX sobre se o socialismo pode funcionar. Para o autor, o empreendedor cria informação que nenhum planejador consegue reunir.
+en|Reconstructs the twentieth-century debate over whether socialism can work. For the author, entrepreneurs create information that no planner can gather.
+es|Reconstruye el debate del siglo XX sobre si el socialismo puede funcionar. Para el autor, el empresario crea información que ningún planificador puede reunir.
+fr|Reconstitue le débat du XXe siècle sur la possibilité du socialisme. Pour l'auteur, l'entrepreneur crée une information qu'aucun planificateur ne peut réunir.
+de|Zeichnet die Debatte des 20. Jahrhunderts nach, ob Sozialismus funktionieren kann. Für den Autor schaffen Unternehmer Wissen, das kein Planer sammeln kann.
+OL1935800W|Basic Economics|Economia Básica|2000|1468594|Thomas Sowell|economics|Economía básica
+pt|Um guia de economia sem gráficos nem fórmulas. Sowell explica preços, trabalho, comércio e governo com casos reais de muitos países e épocas.
+en|A guide to economics with no graphs or formulas. Sowell explains prices, work, trade and government with real cases from many countries and periods.
+es|Una guía de economía sin gráficos ni fórmulas. Sowell explica precios, trabajo, comercio y gobierno con casos reales de muchos países y épocas.
+fr|Un guide d'économie sans graphiques ni formules. Sowell explique prix, travail, commerce et État à partir de cas réels de nombreux pays et époques.
+de|Ein Wirtschaftsbuch ohne Grafiken und Formeln. Sowell erklärt Preise, Arbeit, Handel und Staat mit echten Fällen aus vielen Ländern und Zeiten.
+OL15186104W|Intellectuals and Society|Os Intelectuais e a Sociedade|2009|6442860|Thomas Sowell|politics,history|
+pt|Sowell examina a influência de quem vive de ideias e quase nunca responde pelos erros. Passa por economia, guerra, imprensa e justiça.
+en|Sowell examines the influence of people who live by ideas and rarely answer for their mistakes. He covers economics, war, the press and the law.
+es|Sowell examina la influencia de quienes viven de las ideas y casi nunca responden por sus errores. Pasa por economía, guerra, prensa y justicia.
+fr|Sowell examine l'influence de ceux qui vivent des idées et répondent rarement de leurs erreurs : économie, guerre, presse et justice.
+de|Sowell untersucht den Einfluss von Menschen, die von Ideen leben und selten für ihre Irrtümer einstehen: in Wirtschaft, Krieg, Presse und Recht.
+OL1935795W|A Conflict of Visions|Conflito de Visões|1987|15166962|Thomas Sowell|politics,philosophy|
+pt|Por que as mesmas pessoas discordam em temas tão diferentes? Sowell aponta duas visões da natureza humana, a restrita e a irrestrita, por trás de quase todo debate político.
+en|Why do the same people disagree across such different issues? Sowell points to two visions of human nature, constrained and unconstrained, behind nearly every political debate.
+es|¿Por qué las mismas personas discrepan en temas tan distintos? Sowell señala dos visiones de la naturaleza humana, la restringida y la irrestricta, detrás de casi todo debate político.
+fr|Pourquoi les mêmes personnes s'opposent-elles sur des sujets si variés ? Sowell voit deux visions de la nature humaine, contrainte et non contrainte, derrière presque tout débat politique.
+de|Warum streiten dieselben Menschen über so verschiedene Themen? Sowell sieht hinter fast jeder politischen Debatte zwei Menschenbilder: ein begrenztes und ein unbegrenztes.
+OL1096320W|Principles of Economics|Princípios de Economia Política|1871|8499522|Carl Menger|economics,classic|Grundsätze der Volkswirtschaftslehre;Principios de economía política
+pt|O livro que deu origem à Escola Austríaca. Menger mostra que o valor não está nas coisas nem no trabalho gasto, mas na importância que cada pessoa dá a elas.
+en|The book that founded the Austrian School. Menger shows that value lies neither in things nor in the labor spent, but in the importance each person gives them.
+es|El libro que dio origen a la Escuela Austriaca. Menger muestra que el valor no está en las cosas ni en el trabajo gastado, sino en la importancia que cada persona les da.
+fr|Le livre fondateur de l'école autrichienne. Menger montre que la valeur n'est ni dans les choses ni dans le travail fourni, mais dans l'importance que chacun leur accorde.
+de|Das Gründungsbuch der Österreichischen Schule. Menger zeigt: Wert steckt weder in den Dingen noch in der Arbeit, sondern in der Bedeutung, die jeder ihnen beimisst.
+OL8659542W|Karl Marx and the Close of His System||1896|11109723|Eugen von Böhm-Bawerk|economics,classic|A Teoria da Exploração;Zum Abschluss des Marxschen Systems
+pt|Uma das críticas mais conhecidas a "O Capital". Böhm-Bawerk aponta uma contradição entre o primeiro e o terceiro volume sobre como o trabalho define os preços.
+en|One of the best-known critiques of "Capital". Böhm-Bawerk points to a contradiction between the first and third volumes on how labor sets prices.
+es|Una de las críticas más conocidas a "El capital". Böhm-Bawerk señala una contradicción entre el primer y el tercer tomo sobre cómo el trabajo fija los precios.
+fr|L'une des critiques les plus connues du « Capital ». Böhm-Bawerk relève une contradiction entre le premier et le troisième livre sur le rôle du travail dans les prix.
+de|Eine der bekanntesten Kritiken am „Kapital“. Böhm-Bawerk sieht einen Widerspruch zwischen dem ersten und dritten Band darüber, wie Arbeit die Preise bestimmt.
+OL4838769W|Defending the Undefendable|Defendendo o Indefensável|1976|8636265|Walter Block|economics,politics,comedy|Defendiendo lo indefendible
+pt|Block defende figuras malvistas, como o agiota, o cambista e o especulador. O argumento, provocador, é que quem não usa violência presta um serviço a alguém.
+en|Block defends disreputable figures such as the moneylender, the ticket scalper and the speculator. His provocative argument: anyone who uses no violence is serving somebody.
+es|Block defiende a figuras mal vistas, como el usurero, el revendedor y el especulador. Su argumento, provocador, es que quien no usa violencia le presta un servicio a alguien.
+fr|Block défend des figures mal vues : l'usurier, le revendeur de billets, le spéculateur. Son argument provocateur : qui n'use pas de violence rend service à quelqu'un.
+de|Block verteidigt verrufene Figuren wie Geldverleiher, Schwarzhändler und Spekulanten. Seine provokante These: Wer keine Gewalt anwendet, leistet jemandem einen Dienst.
+OL19825032W|Against Intellectual Property|Contra a Propriedade Intelectual|2001|8615650|Stephan Kinsella|politics,philosophy|Contra la propiedad intelectual;Contre la propriété intellectuelle
+pt|Kinsella, advogado de patentes, argumenta contra patentes e direitos autorais. Para ele, só coisas escassas podem ter dono, e ideias podem ser usadas por todos ao mesmo tempo.
+en|Kinsella, a patent lawyer, argues against patents and copyright. For him only scarce things can be owned, and ideas can be used by everyone at once.
+es|Kinsella, abogado de patentes, argumenta contra patentes y derechos de autor. Para él, solo lo escaso puede tener dueño, y las ideas pueden usarlas todos a la vez.
+fr|Kinsella, avocat en brevets, plaide contre les brevets et le droit d'auteur. Seules les choses rares peuvent être possédées ; les idées peuvent servir à tous en même temps.
+de|Kinsella, selbst Patentanwalt, argumentiert gegen Patente und Urheberrecht. Nur Knappes könne Eigentum sein, Ideen dagegen könnten alle zugleich nutzen.
+OL8847736W|New Libertarian Manifesto|Manifesto do Novo Libertário|1980|743345|Samuel Edward Konkin III|politics|Manifesto Neolibertário;Agorismo;Manifiesto Neolibertario
+pt|O texto que lançou o agorismo. Konkin rejeita o voto e os partidos e propõe a contraeconomia: trocar livremente fora do alcance do Estado até ele perder função.
+en|The text that launched agorism. Konkin rejects voting and parties and proposes counter-economics: trading freely outside the State's reach until it loses its purpose.
+es|El texto que lanzó el agorismo. Konkin rechaza el voto y los partidos y propone la contraeconomía: comerciar libremente fuera del alcance del Estado hasta que pierda su función.
+fr|Le texte fondateur de l'agorisme. Konkin rejette le vote et les partis et propose la contre-économie : échanger librement hors de portée de l'État jusqu'à le rendre inutile.
+de|Der Gründungstext des Agorismus. Konkin lehnt Wahlen und Parteien ab und setzt auf Gegenökonomie: freier Handel außerhalb der Reichweite des Staates, bis dieser überflüssig wird.
+OL3370841W|Our Enemy, the State|Nosso Inimigo, o Estado|1935|663145|Albert Jay Nock|politics,history|Nuestro enemigo, el Estado
+pt|Nock separa governo, que protege direitos, de Estado, que toma o que outros produzem. Usa a história americana para mostrar o poder social virando poder estatal.
+en|Nock separates government, which protects rights, from the State, which takes what others produce. He uses American history to show social power turning into State power.
+es|Nock separa gobierno, que protege derechos, de Estado, que toma lo que otros producen. Usa la historia de Estados Unidos para mostrar cómo el poder social se vuelve poder estatal.
+fr|Nock distingue le gouvernement, qui protège les droits, de l'État, qui prend ce que d'autres produisent. L'histoire américaine lui sert à montrer le pouvoir social devenu pouvoir d'État.
+de|Nock trennt Regierung, die Rechte schützt, vom Staat, der nimmt, was andere erzeugen. An der US-Geschichte zeigt er, wie gesellschaftliche Macht zu Staatsmacht wird.
+OL1434094W|The State|O Estado|1907|15720968|Franz Oppenheimer|politics,history|Der Staat;El Estado;L'État
+pt|O sociólogo alemão Franz Oppenheimer defende que o Estado nasceu da conquista de um povo por outro. É dele a distinção entre meios econômicos e meios políticos de enriquecer.
+en|German sociologist Franz Oppenheimer argues that the State was born when one people conquered another. The distinction between economic and political means of getting rich is his.
+es|El sociólogo alemán Franz Oppenheimer sostiene que el Estado nació de la conquista de un pueblo por otro. Suya es la distinción entre medios económicos y medios políticos de enriquecerse.
+fr|Le sociologue allemand Franz Oppenheimer soutient que l'État est né de la conquête d'un peuple par un autre. On lui doit la distinction entre moyens économiques et moyens politiques.
+de|Der Soziologe Franz Oppenheimer vertritt die These, dass der Staat aus der Eroberung eines Volkes durch ein anderes entstand. Von ihm stammt die Trennung von ökonomischem und politischem Mittel.
+OL8690630W|Discourse on Voluntary Servitude|Discurso da Servidão Voluntária|1577|771060|Étienne de La Boétie|politics,philosophy,classic|Discours de la servitude volontaire;Discurso sobre a Servidão Voluntária;The Politics of Obedience
+pt|Escrito no século XVI por um autor muito jovem, amigo de Montaigne. A pergunta segue viva: por que tantos obedecem a um só, se bastaria deixar de servi-lo?
+en|Written in the sixteenth century by a very young author, a friend of Montaigne. Its question is still alive: why do so many obey one, if it would be enough to stop serving him?
+es|Escrito en el siglo XVI por un autor muy joven, amigo de Montaigne. La pregunta sigue viva: ¿por qué tantos obedecen a uno solo, si bastaría con dejar de servirle?
+fr|Écrit au XVIe siècle par un très jeune auteur, ami de Montaigne. La question reste vive : pourquoi tant d'hommes obéissent-ils à un seul, quand il suffirait de cesser de le servir ?
+de|Im 16. Jahrhundert von einem sehr jungen Autor verfasst, einem Freund Montaignes. Die Frage bleibt aktuell: Warum gehorchen so viele einem Einzelnen, wenn es genügte, ihm nicht mehr zu dienen?
+OL19563323W|The Market for Liberty||1970|8526165|Morris e Linda Tannehill|politics,economics|O Mercado para a Liberdade
+pt|Um dos primeiros livros a descrever em detalhe uma sociedade sem governo. Os Tannehill imaginam seguradoras, agências de defesa e árbitros no lugar de polícia e tribunais.
+en|One of the first books to describe a society without government in detail. The Tannehills picture insurers, defense agencies and arbiters in place of police and courts.
+es|Uno de los primeros libros en describir en detalle una sociedad sin gobierno. Los Tannehill imaginan aseguradoras, agencias de defensa y árbitros en lugar de policía y tribunales.
+fr|L'un des premiers livres à décrire en détail une société sans gouvernement. Les Tannehill imaginent assureurs, agences de défense et arbitres à la place de la police et des tribunaux.
+de|Eines der ersten Bücher, das eine Gesellschaft ohne Regierung im Detail beschreibt. Die Tannehills setzen Versicherer, Schutzagenturen und Schiedsrichter an die Stelle von Polizei und Gerichten.
+OL986190W|Freedom and the Law|Liberdade e a Lei|1961|4055007|Bruno Leoni|politics,philosophy|La libertad y la ley;La liberté et le droit
+pt|O jurista italiano compara a lei feita por parlamentos com a que nasce de casos e costumes. Para ele, a segunda dá mais segurança e respeita mais as escolhas de cada um.
+en|The Italian jurist compares law made by parliaments with law that grows from cases and custom. For him the second gives more certainty and better respects individual choice.
+es|El jurista italiano compara la ley hecha por parlamentos con la que nace de casos y costumbres. Para él, la segunda da más certeza y respeta más las decisiones de cada uno.
+fr|Le juriste italien compare la loi votée par les parlements à celle qui naît des cas et des coutumes. La seconde, selon lui, est plus sûre et respecte mieux les choix de chacun.
+de|Der italienische Jurist vergleicht vom Parlament gemachtes Recht mit Recht aus Fällen und Brauch. Letzteres biete mehr Sicherheit und achte die Wahl des Einzelnen besser.
+OL5596344W|End the Fed|O Fim do Fed|2009|6255029|Ron Paul|economics,politics|
+pt|O ex-deputado americano Ron Paul conta como passou a se interessar por moeda e por que quer fechar o banco central, a quem atribui inflação, crises e guerras.
+en|Former US congressman Ron Paul tells how he became interested in money and why he wants to close the central bank, which he blames for inflation, crises and wars.
+es|El excongresista estadounidense Ron Paul cuenta cómo empezó a interesarse por el dinero y por qué quiere cerrar el banco central, al que atribuye inflación, crisis y guerras.
+fr|L'ancien élu américain Ron Paul raconte comment il s'est intéressé à la monnaie et pourquoi il veut fermer la banque centrale, qu'il tient pour responsable d'inflation, de crises et de guerres.
+de|Der frühere US-Abgeordnete Ron Paul erzählt, wie er zum Thema Geld kam und warum er die Zentralbank schließen will, der er Inflation, Krisen und Kriege anlastet.
+OL5719115W|Meltdown||2009|6016099|Thomas E. Woods Jr.|economics,history|
+pt|Explicação da crise de 2008 pela Escola Austríaca. Woods aponta os juros baixos do banco central e as políticas de moradia como causas da bolha, e critica os resgates.
+en|An Austrian School account of the 2008 crisis. Woods points to the central bank's low interest rates and to housing policy as causes of the bubble, and criticizes the bailouts.
+es|Explicación de la crisis de 2008 desde la Escuela Austriaca. Woods señala los tipos bajos del banco central y la política de vivienda como causas de la burbuja y critica los rescates.
+fr|La crise de 2008 vue par l'école autrichienne. Woods met en cause les taux bas de la banque centrale et la politique du logement, et critique les sauvetages.
+de|Die Krise von 2008 aus Sicht der Österreichischen Schule. Woods nennt niedrige Zentralbankzinsen und Wohnungspolitik als Ursachen der Blase und kritisiert die Rettungspakete.
+OL27027269W|Against the State: An Anarcho-Capitalist Manifesto||2014|7285788|Llewellyn H. Rockwell Jr.|politics|Contra o Estado
+pt|O fundador do Mises Institute apresenta o anarcocapitalismo em capítulos curtos sobre guerra, polícia, moeda e o que ele chama de fascismo americano.
+en|The founder of the Mises Institute presents anarcho-capitalism in short chapters on war, the police, money and what he calls American fascism.
+es|El fundador del Mises Institute presenta el anarcocapitalismo en capítulos cortos sobre guerra, policía, dinero y lo que llama fascismo estadounidense.
+fr|Le fondateur du Mises Institute présente l'anarcho-capitalisme en courts chapitres sur la guerre, la police, la monnaie et ce qu'il nomme le fascisme américain.
+de|Der Gründer des Mises Institute stellt den Anarchokapitalismus in kurzen Kapiteln vor: Krieg, Polizei, Geld und das, was er amerikanischen Faschismus nennt.
+OL20984004W|The Bitcoin Standard|O Padrão Bitcoin|2018|11936602|Saifedean Ammous|economics,history|El patrón Bitcoin;L'Étalon-Bitcoin;Der Bitcoin-Standard
+pt|Uma história do dinheiro, das conchas ao ouro e ao papel, que chega ao Bitcoin como dinheiro difícil de criar. Um dos livros mais lidos sobre o assunto.
+en|A history of money, from shells to gold to paper, that arrives at Bitcoin as money that is hard to create. One of the most widely read books on the subject.
+es|Una historia del dinero, de las conchas al oro y al papel, que llega a Bitcoin como dinero difícil de crear. Uno de los libros más leídos sobre el tema.
+fr|Une histoire de la monnaie, des coquillages à l'or puis au papier, qui aboutit au Bitcoin, monnaie difficile à créer. L'un des livres les plus lus sur le sujet.
+de|Eine Geschichte des Geldes von Muscheln über Gold bis Papier, die beim Bitcoin als schwer herstellbarem Geld ankommt. Eines der meistgelesenen Bücher zum Thema.
+OL20672382W|The Problem of Political Authority|O Problema da Autoridade Política|2012|9341561|Michael Huemer|philosophy,politics|
+pt|O filósofo Michael Huemer pergunta por que aceitamos do governo atos que condenaríamos num vizinho. Na segunda parte, descreve como seria uma sociedade sem essa autoridade.
+en|Philosopher Michael Huemer asks why we accept from governments acts we would condemn in a neighbor. The second half describes what a society without that authority might look like.
+es|El filósofo Michael Huemer pregunta por qué aceptamos del gobierno actos que condenaríamos en un vecino. En la segunda parte describe cómo sería una sociedad sin esa autoridad.
+fr|Le philosophe Michael Huemer demande pourquoi nous acceptons de l'État des actes que nous condamnerions chez un voisin. La seconde partie décrit une société sans cette autorité.
+de|Der Philosoph Michael Huemer fragt, warum wir dem Staat Handlungen zugestehen, die wir beim Nachbarn verurteilen würden. Der zweite Teil entwirft eine Gesellschaft ohne diese Autorität.
+OL2709971W|The Discovery of Freedom||1943|11009277|Rose Wilder Lane|history,politics|A Descoberta da Liberdade
+pt|Rose Wilder Lane, filha da autora de "Os Pioneiros", conta a história humana como uma luta entre energia individual e autoridade.
+en|Rose Wilder Lane, daughter of the "Little House" author, tells human history as a struggle between individual energy and authority.
+es|Rose Wilder Lane, hija de la autora de "La casa de la pradera", cuenta la historia humana como una lucha entre la energía individual y la autoridad.
+fr|Rose Wilder Lane, fille de l'autrice de « La Petite Maison dans la prairie », raconte l'histoire humaine comme une lutte entre énergie individuelle et autorité.
+de|Rose Wilder Lane, Tochter der Autorin von „Unsere kleine Farm“, erzählt die Menschheitsgeschichte als Ringen zwischen individueller Energie und Autorität.
+OL4304839W|The God of the Machine||1943|4003094|Isabel Paterson|politics,history,philosophy|O Deus da Máquina
+pt|Paterson usa a imagem de um circuito de energia para explicar por que algumas sociedades prosperam. Propriedade, contrato e governo limitado mantêm a corrente passando.
+en|Paterson uses the image of an energy circuit to explain why some societies thrive. Property, contract and limited government keep the current flowing.
+es|Paterson usa la imagen de un circuito de energía para explicar por qué prosperan algunas sociedades. Propiedad, contrato y gobierno limitado mantienen la corriente.
+fr|Paterson prend l'image d'un circuit d'énergie pour expliquer la prospérité de certaines sociétés. Propriété, contrat et gouvernement limité font passer le courant.
+de|Paterson nutzt das Bild eines Energiekreislaufs, um zu erklären, warum manche Gesellschaften gedeihen. Eigentum, Vertrag und begrenzter Staat halten den Strom am Fließen.
+OL27692396W|Chaos Theory|Teoria do Caos|2002|12678236|Robert P. Murphy|politics,economics|
+pt|Dois ensaios sobre anarquia de mercado. Murphy imagina, com exemplos práticos, como leis e defesa militar poderiam ser oferecidas por contratos e seguradoras.
+en|Two essays on market anarchy. With practical examples, Murphy imagines how law and military defense could be provided by contracts and insurers.
+es|Dos ensayos sobre anarquía de mercado. Murphy imagina, con ejemplos prácticos, cómo leyes y defensa militar podrían ofrecerse mediante contratos y aseguradoras.
+fr|Deux essais sur l'anarchie de marché. Exemples à l'appui, Murphy imagine un droit et une défense militaire fournis par contrats et assureurs.
+de|Zwei Essays über Marktanarchie. Mit praktischen Beispielen zeigt Murphy, wie Recht und militärische Verteidigung durch Verträge und Versicherer bereitgestellt werden könnten.
+OL24860233W|The Ethics of Money Production|A Ética da Produção de Moeda|2008|11742110|Jörg Guido Hülsmann|economics,philosophy|La ética de la producción de dinero;L'etica della produzione di moneta
+pt|Hülsmann une economia e filosofia moral para perguntar quem pode criar dinheiro e com que direito. Trata a inflação como problema ético, e não só técnico.
+en|Hülsmann joins economics and moral philosophy to ask who may create money and by what right. He treats inflation as an ethical problem, not only a technical one.
+es|Hülsmann une economía y filosofía moral para preguntar quién puede crear dinero y con qué derecho. Trata la inflación como un problema ético, no solo técnico.
+fr|Hülsmann unit économie et philosophie morale pour demander qui peut créer la monnaie et de quel droit. L'inflation y est un problème éthique, pas seulement technique.
+de|Hülsmann verbindet Ökonomie und Moralphilosophie und fragt, wer Geld schaffen darf und mit welchem Recht. Inflation ist für ihn ein ethisches, nicht nur ein technisches Problem.
+OL13655628W|The Invisible Hook||2009|8488926|Peter T. Leeson|economics,history|O Gancho Invisível;The Hidden Economics of Pirates
+pt|A economia dos piratas. Leeson mostra que eles tinham constituição, votação e seguro contra ferimentos, e que até a bandeira da caveira servia para evitar brigas caras.
+en|The economics of pirates. Leeson shows that they had constitutions, votes and injury insurance, and that even the skull flag was there to avoid costly fights.
+es|La economía de los piratas. Leeson muestra que tenían constitución, votaciones y seguro por heridas, y que hasta la bandera de la calavera servía para evitar peleas caras.
+fr|L'économie des pirates. Leeson montre qu'ils avaient constitution, votes et assurance blessures, et que même le pavillon à tête de mort servait à éviter des combats coûteux.
+de|Die Ökonomie der Piraten. Leeson zeigt, dass sie Verfassungen, Abstimmungen und eine Verletztenversicherung hatten und selbst die Totenkopfflagge teure Kämpfe vermeiden sollte.
+OL21078973W|Anarchy Unbound||2014|13010375|Peter T. Leeson|economics,politics|
+pt|Estudos de casos em que pessoas cooperaram sem governo, de povos em fronteiras a comerciantes de línguas diferentes. Leeson quer mostrar que a anarquia funciona melhor do que se pensa.
+en|Case studies of people cooperating without government, from borderland peoples to traders with no common language. Leeson wants to show that anarchy works better than people think.
+es|Estudios de casos en que la gente cooperó sin gobierno, de pueblos fronterizos a comerciantes de lenguas distintas. Leeson quiere mostrar que la anarquía funciona mejor de lo que se cree.
+fr|Études de cas où des gens ont coopéré sans gouvernement, des peuples de frontière aux marchands sans langue commune. Leeson veut montrer que l'anarchie marche mieux qu'on ne croit.
+de|Fallstudien über Zusammenarbeit ohne Regierung, von Grenzvölkern bis zu Händlern ohne gemeinsame Sprache. Leeson will zeigen, dass Anarchie besser funktioniert als gedacht.
+OL5275336W|Crisis and Leviathan||1987|121471|Robert Higgs|history,economics,politics|Crise e Leviatã
+pt|Higgs estuda guerras e depressões nos Estados Unidos e encontra um padrão: a cada crise o governo cresce e, quando ela passa, não volta ao tamanho de antes.
+en|Higgs studies wars and depressions in the United States and finds a pattern: in every crisis the government grows, and when it passes it does not shrink back.
+es|Higgs estudia guerras y depresiones en Estados Unidos y encuentra un patrón: en cada crisis el gobierno crece y, cuando pasa, no vuelve al tamaño de antes.
+fr|Higgs étudie guerres et dépressions aux États-Unis et y voit un schéma : à chaque crise l'État grossit et, une fois passée, il ne revient pas à sa taille d'avant.
+de|Higgs untersucht Kriege und Depressionen in den USA und findet ein Muster: In jeder Krise wächst der Staat, und danach schrumpft er nicht auf das alte Maß zurück.
+OL546254W|The Probability Broach||1979|523866|L. Neil Smith|scifi,politics,adventure|
+pt|Um detetive de Denver vai parar numa América paralela em que quase não existe governo. Ficção científica bem-humorada que virou referência do gênero libertário.
+en|A Denver detective ends up in a parallel America where government barely exists. Good-humored science fiction that became a reference in the libertarian genre.
+es|Un detective de Denver acaba en una América paralela donde casi no existe gobierno. Ciencia ficción con humor que se volvió referencia del género libertario.
+fr|Un détective de Denver se retrouve dans une Amérique parallèle presque sans gouvernement. Une science-fiction pleine d'humour, devenue une référence du genre libertarien.
+de|Ein Detektiv aus Denver landet in einem parallelen Amerika, das fast ohne Regierung auskommt. Humorvolle Science-Fiction und ein Klassiker des libertären Genres.
+OL3000957W|Alongside Night||1979|322156|J. Neil Schulman|scifi,dystopia,politics|
+pt|Com os Estados Unidos em colapso econômico, o filho de um economista procura a família desaparecida e encontra uma rede clandestina inspirada nas ideias de Konkin.
+en|With the United States in economic collapse, an economist's son searches for his missing family and finds an underground network inspired by Konkin's ideas.
+es|Con Estados Unidos en colapso económico, el hijo de un economista busca a su familia desaparecida y encuentra una red clandestina inspirada en las ideas de Konkin.
+fr|Alors que l'économie américaine s'effondre, le fils d'un économiste cherche sa famille disparue et découvre un réseau clandestin inspiré des idées de Konkin.
+de|Während die US-Wirtschaft zusammenbricht, sucht der Sohn eines Ökonomen seine verschwundene Familie und stößt auf ein Untergrundnetz nach den Ideen Konkins.
+OL3350985W|The Sovereign Individual|O Indivíduo Soberano|1997|425227|James Dale Davidson e William Rees-Mogg|economics,politics|El individuo soberano;Rees-Mogg
+pt|Escrito em 1997, aposta que a tecnologia digital enfraqueceria os Estados e daria poder ao indivíduo. É muito citado por ter antecipado um dinheiro digital privado.
+en|Written in 1997, it bets that digital technology would weaken States and empower individuals. Often cited for anticipating private digital money.
+es|Escrito en 1997, apuesta a que la tecnología digital debilitaría a los Estados y daría poder al individuo. Muy citado por anticipar un dinero digital privado.
+fr|Écrit en 1997, il parie que le numérique affaiblira les États et renforcera l'individu. Souvent cité pour avoir anticipé une monnaie numérique privée.
+de|1997 geschrieben, setzt das Buch darauf, dass digitale Technik Staaten schwächt und den Einzelnen stärkt. Oft zitiert, weil es privates digitales Geld vorwegnahm.
+OL20404265W|Beyond Democracy|Além da Democracia|2012|9072335|Frank Karsten e Karel Beckman|politics|Más allá de la democracia
+pt|Dois holandeses examinam treze mitos sobre a democracia, como "a maioria tem sempre razão". Leitura rápida, que propõe decisões menores e mais locais.
+en|Two Dutch authors examine thirteen myths about democracy, such as "the majority is always right". A quick read that proposes smaller, more local decisions.
+es|Dos autores neerlandeses examinan trece mitos sobre la democracia, como "la mayoría siempre tiene razón". Lectura rápida que propone decisiones más pequeñas y locales.
+fr|Deux auteurs néerlandais examinent treize mythes sur la démocratie, dont « la majorité a toujours raison ». Une lecture rapide qui plaide pour des décisions plus petites et plus locales.
+de|Zwei niederländische Autoren prüfen dreizehn Mythen über die Demokratie, etwa „die Mehrheit hat immer recht“. Schnell gelesen, mit Plädoyer für kleinere, lokalere Entscheidungen.
+OL38413441W|Capitalismo, socialismo y la trampa neoclásica|Capitalismo, Socialismo e a Armadilha Neoclássica|2024|14643473|Javier Milei|economics,politics|
+pt|O economista e presidente argentino critica a teoria das falhas de mercado. Para Milei, os modelos neoclássicos abrem a porta para a intervenção do Estado.
+en|The economist and president of Argentina criticizes market failure theory. For Milei, neoclassical models open the door to State intervention.
+es|El economista y presidente argentino critica la teoría de los fallos de mercado. Para Milei, los modelos neoclásicos abren la puerta a la intervención del Estado.
+fr|L'économiste et président argentin critique la théorie des défaillances du marché. Pour Milei, les modèles néoclassiques ouvrent la porte à l'intervention de l'État.
+de|Der Ökonom und Präsident Argentiniens kritisiert die Theorie des Marktversagens. Für Milei öffnen neoklassische Modelle dem Staatseingriff die Tür.
+OL15742303W|The Tragedy of the Euro|A Tragédia do Euro|2010|6763577|Philipp Bagus|economics,politics|La tragedia del euro;La tragédie de l'euro;Die Tragödie des Euro
+pt|Bagus compara o euro a um pasto comum: cada governo ganha gastando mais e todos pagam a conta. Escrito durante a crise da dívida na Europa.
+en|Bagus compares the euro to a common pasture: each government gains by spending more, and everyone pays the bill. Written during Europe's debt crisis.
+es|Bagus compara el euro con un pasto comunal: cada gobierno gana gastando más y todos pagan la cuenta. Escrito durante la crisis de deuda en Europa.
+fr|Bagus compare l'euro à un pâturage commun : chaque État gagne à dépenser plus et tous paient l'addition. Écrit pendant la crise de la dette en Europe.
+de|Bagus vergleicht den Euro mit einer Gemeinschaftsweide: Jede Regierung gewinnt durch höhere Ausgaben, und alle zahlen. Geschrieben während der europäischen Schuldenkrise.
+OL16342940W|Libertarian Anarchy: Against the State||2012|15772111|Gerard Casey|philosophy,politics|Anarquia Libertária
+pt|O filósofo irlandês Gerard Casey defende que o Estado não tem legitimidade e procura exemplos históricos de leis que funcionaram sem ele, como na antiga Irlanda.
+en|Irish philosopher Gerard Casey argues that the State lacks legitimacy and looks for historical examples of law that worked without it, as in ancient Ireland.
+es|El filósofo irlandés Gerard Casey sostiene que el Estado carece de legitimidad y busca ejemplos históricos de leyes que funcionaron sin él, como en la antigua Irlanda.
+fr|Le philosophe irlandais Gerard Casey soutient que l'État est sans légitimité et cherche des exemples historiques de droit sans État, comme dans l'Irlande ancienne.
+de|Der irische Philosoph Gerard Casey spricht dem Staat die Legitimität ab und sucht historische Beispiele für Recht ohne Staat, etwa im alten Irland.
+OL21061235W|How an Economy Grows and Why It Crashes||2010|13442414|Peter D. Schiff|economics,comedy|Como a Economia Cresce e Por Que Ela Quebra
+pt|Três homens numa ilha pescam com as mãos até alguém inventar a rede. A partir dessa fábula ilustrada, Schiff explica poupança, crédito, inflação e crise.
+en|Three men on an island fish by hand until one of them invents the net. From that illustrated fable, Schiff explains saving, credit, inflation and crashes.
+es|Tres hombres en una isla pescan con las manos hasta que alguien inventa la red. Con esa fábula ilustrada, Schiff explica ahorro, crédito, inflación y crisis.
+fr|Trois hommes sur une île pêchent à la main jusqu'à ce que l'un invente le filet. À partir de cette fable illustrée, Schiff explique épargne, crédit, inflation et crise.
+de|Drei Männer auf einer Insel fischen mit den Händen, bis einer das Netz erfindet. Mit dieser illustrierten Fabel erklärt Schiff Sparen, Kredit, Inflation und Krise.
+OL3007423W|The Creature from Jekyll Island|A Criatura da Ilha Jekyll|1994|703969|G. Edward Griffin|economics,history|
+pt|Griffin parte da reunião secreta de 1910 numa ilha da Geórgia, onde se rascunhou o banco central americano. Livro popular e polêmico, criticado por historiadores pelas teses conspiratórias.
+en|Griffin starts from the secret 1910 meeting on a Georgia island where the American central bank was drafted. Popular and controversial, it is criticized by historians for conspiracy claims.
+es|Griffin parte de la reunión secreta de 1910 en una isla de Georgia donde se esbozó el banco central estadounidense. Libro popular y polémico, criticado por historiadores por sus tesis conspirativas.
+fr|Griffin part de la réunion secrète de 1910 sur une île de Géorgie où fut ébauchée la banque centrale américaine. Livre populaire et controversé, critiqué par les historiens pour ses thèses complotistes.
+de|Griffin beginnt beim geheimen Treffen von 1910 auf einer Insel in Georgia, wo die US-Zentralbank entworfen wurde. Populär und umstritten; Historiker kritisieren die Verschwörungsthesen.
+OL14928967W|The Rational Optimist|O Otimista Racional|2010|7024445|Matt Ridley|history,economics|El optimista racional
+pt|Ridley conta como a vida humana melhorou ao longo dos milênios e aponta o motor: a troca. Quando ideias se encontram, diz ele, elas geram outras.
+en|Ridley tells how human life improved over the millennia and names the engine: exchange. When ideas meet, he says, they produce more ideas.
+es|Ridley cuenta cómo mejoró la vida humana a lo largo de los milenios y señala el motor: el intercambio. Cuando las ideas se encuentran, dice, engendran otras.
+fr|Ridley raconte comment la vie humaine s'est améliorée au fil des millénaires et désigne le moteur : l'échange. Quand les idées se rencontrent, elles en font naître d'autres.
+de|Ridley erzählt, wie sich das menschliche Leben über Jahrtausende verbessert hat, und nennt den Motor: den Tausch. Wo Ideen sich treffen, entstehen neue.
+OL20557541W|The Rise and Fall of Society||1959|9199545|Frank Chodorov|economics,politics|Ascensão e Queda da Sociedade
+pt|Chodorov explica como a sociedade nasce da cooperação e do comércio e como o Estado, ao crescer, consome aquilo de que depende.
+en|Chodorov explains how society is born of cooperation and trade, and how the State, as it grows, consumes the very thing it depends on.
+es|Chodorov explica cómo la sociedad nace de la cooperación y el comercio y cómo el Estado, al crecer, consume aquello de lo que depende.
+fr|Chodorov explique comment la société naît de la coopération et du commerce, et comment l'État, en grandissant, consomme ce dont il dépend.
+de|Chodorov erklärt, wie Gesellschaft aus Kooperation und Handel entsteht und wie der wachsende Staat verzehrt, wovon er lebt.
+OL45519000W|Pare de Acreditar no Governo||2015||Bruno Garschagen|politics,history|Por que os brasileiros não confiam nos políticos e amam o Estado
+pt|Por que os brasileiros desconfiam dos políticos, mas pedem mais Estado? Garschagen procura a resposta na história do país, da colônia aos dias atuais.
+en|Why do Brazilians distrust politicians yet ask for more State? Garschagen looks for the answer in the country's history, from colonial times to the present.
+es|¿Por qué los brasileños desconfían de los políticos pero piden más Estado? Garschagen busca la respuesta en la historia del país, de la colonia a la actualidad.
+fr|Pourquoi les Brésiliens se méfient-ils des politiques tout en réclamant plus d'État ? Garschagen cherche la réponse dans l'histoire du pays, de la colonie à nos jours.
+de|Warum misstrauen Brasilianer Politikern und wollen doch mehr Staat? Garschagen sucht die Antwort in der Geschichte des Landes, von der Kolonialzeit bis heute.
+OL32364380W|Direitos Máximos, Deveres Mínimos||2018||Bruno Garschagen|politics|
+pt|Garschagen discute como o Brasil passou a multiplicar direitos e privilégios sem falar em deveres, e o que isso faz com a vida em sociedade.
+en|Garschagen discusses how Brazil came to multiply rights and privileges without speaking of duties, and what that does to life in society.
+es|Garschagen analiza cómo Brasil pasó a multiplicar derechos y privilegios sin hablar de deberes, y qué efecto tiene eso en la vida en sociedad.
+fr|Garschagen analyse comment le Brésil a multiplié droits et privilèges sans parler de devoirs, et ce que cela fait à la vie en société.
+de|Garschagen beschreibt, wie Brasilien Rechte und Privilegien vermehrte, ohne von Pflichten zu sprechen, und was das für das Zusammenleben bedeutet.
+OL20827150W|Economia do Indivíduo||2009|10131340|Rodrigo Constantino|economics,history|O Legado da Escola Austríaca
+pt|Apresentação da Escola Austríaca em português, autor por autor. Constantino resume as ideias de Menger, Mises, Hayek, Rothbard e outros em capítulos curtos.
+en|An introduction to the Austrian School in Portuguese, author by author. Constantino sums up the ideas of Menger, Mises, Hayek, Rothbard and others in short chapters.
+es|Presentación de la Escuela Austriaca en portugués, autor por autor. Constantino resume las ideas de Menger, Mises, Hayek, Rothbard y otros en capítulos cortos.
+fr|Présentation de l'école autrichienne en portugais, auteur par auteur. Constantino résume les idées de Menger, Mises, Hayek, Rothbard et d'autres en courts chapitres.
+de|Einführung in die Österreichische Schule auf Portugiesisch, Autor für Autor. Constantino fasst Menger, Mises, Hayek, Rothbard und andere in kurzen Kapiteln zusammen.
+trovemi:bitcoin-a-moeda-na-era-digital|Bitcoin: A Moeda na Era Digital||2014||Fernando Ulrich|economics|
+pt|Um dos primeiros livros em português sobre o Bitcoin. Ulrich explica como ele funciona, de onde veio e por que se encaixa na ideia de liberdade monetária.
+en|One of the first books in Portuguese about Bitcoin. Ulrich explains how it works, where it came from and why it fits the idea of monetary freedom.
+es|Uno de los primeros libros en portugués sobre Bitcoin. Ulrich explica cómo funciona, de dónde vino y por qué encaja en la idea de libertad monetaria.
+fr|L'un des premiers livres en portugais sur le Bitcoin. Ulrich explique son fonctionnement, son origine et sa place dans l'idée de liberté monétaire.
+de|Eines der ersten Bücher auf Portugiesisch über Bitcoin. Ulrich erklärt, wie er funktioniert, woher er kommt und warum er zur Idee der Geldfreiheit passt.
+OL22890721W|O Mito do Governo Grátis||2014||Paulo Rabello de Castro|economics,politics|
+pt|O economista Paulo Rabello de Castro critica a promessa de benefícios sem custo. Com casos do Brasil e de outros países, mostra quem acaba pagando a conta.
+en|Economist Paulo Rabello de Castro criticizes the promise of benefits at no cost. With cases from Brazil and other countries, he shows who ends up paying the bill.
+es|El economista Paulo Rabello de Castro critica la promesa de beneficios sin costo. Con casos de Brasil y otros países, muestra quién acaba pagando la cuenta.
+fr|L'économiste Paulo Rabello de Castro critique la promesse d'avantages sans coût. À partir de cas brésiliens et étrangers, il montre qui finit par payer.
+de|Der Ökonom Paulo Rabello de Castro kritisiert das Versprechen kostenloser Leistungen. An Beispielen aus Brasilien und anderen Ländern zeigt er, wer am Ende zahlt.
+OL2307486W|A Lanterna na Popa||1994||Roberto Campos|biography,economics,history|
+pt|Memórias de Roberto Campos, diplomata, ministro e um dos principais defensores do liberalismo no Brasil. Passa por cinco décadas de política e economia do país.
+en|The memoirs of Roberto Campos, a diplomat, minister and one of Brazil's leading defenders of liberalism. They cover five decades of the country's politics and economy.
+es|Memorias de Roberto Campos, diplomático, ministro y uno de los principales defensores del liberalismo en Brasil. Recorren cinco décadas de política y economía del país.
+fr|Mémoires de Roberto Campos, diplomate, ministre et grand défenseur du libéralisme au Brésil. Elles couvrent cinq décennies de vie politique et économique du pays.
+de|Erinnerungen von Roberto Campos, Diplomat, Minister und einer der wichtigsten Verfechter des Liberalismus in Brasilien. Sie umfassen fünf Jahrzehnte Politik und Wirtschaft des Landes.

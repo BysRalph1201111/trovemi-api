@@ -61,4 +61,22 @@ export const apiBase = ["https://bysralph1201111.github.io/trovemi-api/", "api/"
 
 // Quem responde pelo site, mostrado nos Termos e na Política de Privacidade.
 // O e-mail fica público: use um só para o site.
-export const owner = { name: "", email: "trovemicontato@gmail.com" };
+// Para vender é preciso mostrar nome, CPF ou CNPJ e endereço (Decreto 7.962/2013): preencha name, doc e address antes de ligar o pagamento.
+export const owner = { name: "", doc: "", address: "", email: "trovemicontato@gmail.com" };
+
+// Assinatura do Premium pelo Stripe (pasta trovemi-pagamentos). Enquanto url estiver vazia, o site mostra "ainda não abriu".
+// Os preços aqui são só o que aparece na tela; o que vale é o do Stripe. Mude nos dois lugares.
+export const pay = { url: "", mes: { brl: 9.9, usd: 2.49 }, ano: { brl: 79.9, usd: 19.99 } };
+// no computador do dono, abrir com ?pagar=ENDEREÇO usa o servidor de teste (nunca vai para o site publicado)
+if (isLocal && !localDemo) {
+  const t = new URLSearchParams(location.search).get("pagar");
+  if (t !== null) localStorage.setItem("trovemi-pagar", t);
+  pay.url = localStorage.getItem("trovemi-pagar") || pay.url;
+}
+// Notificações (pasta trovemi-avisos). O "node ligar.mjs" de lá preenche esta linha. Com url vazia, só o app do Android avisa os lançamentos.
+// key é a chave pública: não é segredo.
+export const pushTo = { url: "", key: "" };
+if (localDemo) Object.assign(pushTo, { url: "demo", key: "demo" });
+export const payOn = !!pay.url || localDemo;
+// notícias e traduções mudam de hora em hora: lidas direto do repositório do robô
+export const newsBase = ["https://raw.githubusercontent.com/BysRalph1201111/trovemi-api/main/api/", "https://bysralph1201111.github.io/trovemi-api/", "api/"];
